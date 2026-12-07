@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ profile.name }} - Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+          darkMode: 'class',
+          theme: {
+              extend: {
+                  colors: {
+                      accent: '#e74c3c',
+                  }
+              }
+          }
+        }
+    </script>
+    <!--style>
+        .progress-bar {
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            border-radius: 4px;
+        }
+    </!--style-->
+
+    <style>
+        .progress {
+          position: relative;
+          height: 0.5rem;
+          width: 100%;
+          overflow: hidden;
+          border-radius: 9999px;
+          background-color: #374151;
+        }
+        .progress-bar {
+          height: 100%;
+          background-color: #ef4444;
+          transition: all 0.3s;
+        }
+        .tab-content {
+          display: none;
+        }
+        .tab-content.active {
+          display: block;
+        }
+        .tab-trigger.active {
+          color: #ef4444;
+          border-bottom: 2px solid #ef4444;
+        }
+
+        .writing-mode-vertical {
+          writing-mode: vertical-rl;
+          text-orientation: mixed;
+          transform: rotate(180deg);
+        }
+
+        /* Smooth transition for theme changes */
+        * {
+          transition: background-color 0.3s, color 0.3s;
+        }
+      </style>
+</head>
+<body class="dark:bg-black text-gray-800 dark:text-white">
+
+  <div class="fixed left-8 top-1/2 z-50 -translate-y-1/2 hidden lg:block">
+    <div class="flex flex-col gap-20 animate-fade-in">
+      <div class="writing-mode-vertical text-red-600 text-2xl font-bold tracking-widest">
+        &copy; 2024
+      </div>
+      <div class="writing-mode-vertical text-gray-600 uppercase tracking-widest space-y-8">
+        <span>Dedicated</span>
+        <span>IT</span>
+        <span>Developers</span>
+      </div>
+    </div>
+  </div>
+
+    <div class="container mx-auto px-4 py-8 max-w-6xl mt-5">
+
+        <!-- Theme Toggle Button -->
+        <div class="absolute top-4 right-4 md:top-8 md:right-8">
+          <button id="theme-toggle" class="p-2 rounded-full bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-white">
+              <i id="theme-icon" class="fa-solid fa-moon"></i>
+          </button>
+      </div>
+      
+        <!-- Mobile Header -->
+        <div class="md:hidden flex flex-col items-center mb-8">
+            <div class="rounded-full border-4 border-accent w-40 h-40 overflow-hidden mb-4">
+                <img src="{{ profile.get_photo_url }}" alt="{{ profile.name }}" class="w-full h-full object-cover">
+            </div>
+            <h1 class="text-3xl font-bold text-center">{{ profile.name }}</h1>
+            <h2 class="text-2xl text-accent mb-2">
+              <span style="display: inline-block; transform: scaleX(-1)">D</span>iD
+              {{ profile.role|title }}
+            </h2>
+            <h2 class="text-accent-2-300 mb-4  text-center">{{ profile.position }}</h2>
+            <p class="text-gray-400" style="text-align: justify;">
+              {{ profile.objectives }}
+            </p>
+        </div>
+
+        <div class="flex flex-col md:flex-row gap-8">
+            <!-- Left Sidebar -->
+            <div class="w-full md:w-1/4">
+                <!-- Desktop Profile -->
+                <div class="hidden md:block mb-8">
+                    <div class="rounded-full border-4 border-accent w-48 h-48 overflow-hidden mx-auto">
+                        <img src="{{ profile.get_photo_url }}" alt="{{ profile.name }}" class="w-full h-full object-cover">
+                    </div>
+                </div>
+
+                <!-- Contact Section -->
+                <div class="mb-8">
+                    <h2 class="text-2xl font-bold mb-4">Contact</h2>
+                    <ul class="space-y-3">
+                        <li class="flex items-center">
+                            <i class="fa-solid fa-envelope text-accent mr-3"></i>
+                            <a href="mailto:{{ profile.email }}" class="hover:text-accent">{{ profile.email }}</a>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa-solid fa-phone text-accent mr-3"></i>
+                            <a href="tel:{{ profile.phone }}" class="hover:text-accent">{{ profile.phone }}</a>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa-solid fa-location-dot text-accent mr-3"></i>
+                            <span>{{ profile.address }}</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Social Section -->
+                <div class="mb-8">
+                    <h2 class="text-2xl font-bold mb-4">Social</h2>
+                    <ul class="space-y-3">
+                        <li class="flex items-center">
+                          <i class="fa-brands fa-globe text-accent mr-3"></i>
+                          <a href="{{ profile.website }}" target="_blank" class="hover:text-accent">Website</a>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa-brands fa-linkedin text-accent mr-3"></i>
+                            <a href="{{ profile.linkedin }}" target="_blank" class="hover:text-accent">LinkedIn</a>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa-brands fa-github text-accent mr-3"></i>
+                            <a href="{{ profile.github }}" target="_blank" class="hover:text-accent">GitHub</a>
+                        </li>
+
+                        <li class="flex items-center">
+                          <i class="fa-brands fa-twitter text-accent mr-3"></i>
+                          <a href="{{ profile.twitter }}" target="_blank" class="hover:text-accent">X</a>
+                        </li>
+                        <li class="flex items-center">
+                          <i class="fa-brands fa-facebook text-accent mr-3"></i>
+                          <a href="{{ profile.facebook }}" target="_blank" class="hover:text-accent">Facebook</a>
+                        </li>
+                        <li class="flex items-center">
+                          <i class="fa-brands fa-instagram text-accent mr-3"></i>
+                          <a href="{{ profile.instagram }}" target="_blank" class="hover:text-accent">Instagram</a>
+                        </li>
+                        <li class="flex items-center">
+                          <i class="fa-brands fa-youtube text-accent mr-3"></i>
+                          <a href="{{ profile.youtube }}" target="_blank" class="hover:text-accent">Youtube</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Education Section -->
+                <div class="mb-8">
+                    <h2 class="text-2xl font-bold mb-4">Education</h2>
+
+                    {% for edu in education %}
+                      <div class="mb-4">
+                        <h3 class="font-bold">{{ edu.degree }}</h3>
+                        <p>{{ edu.school }}</p>
+                        <p>{{ edu.field_of_study|default:'' }}</p>
+                        <p class="text-sm text-gray-400">{{ edu.start_year }} - {{ edu.end_year|default:"Present" }}</p>
+                      </div>
+                    {% empty %}
+                        <div class="mb-4">
+                          <p>No education records found.</p>
+                        </div>
+                    {% endfor %}
+                    
+                </div>
+
+                <!-- Languages Section -->
+                <!--div class="mb-8">
+                    <h2 class="text-2xl font-bold mb-4">Languages</h2>
+                    <div class="mb-3">
+                        <div class="flex justify-between mb-1">
+                            <span>English</span>
+                            <span>Native</span>
+                        </div>
+                        <div class="progress-bar bg-gray-700">
+                            <div class="progress-fill bg-accent" style="width: 100%"></div>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <div class="flex justify-between mb-1">
+                            <span>Spanish</span>
+                            <span>Fluent</span>
+                        </div>
+                        <div class="progress-bar bg-gray-700">
+                            <div class="progress-fill bg-accent" style="width: 80%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-1">
+                            <span>French</span>
+                            <span>Intermediate</span>
+                        </div>
+                        <div class="progress-bar bg-gray-700">
+                            <div class="progress-fill bg-accent" style="width: 60%"></div>
+                        </div>
+                    </div>
+                </!--div-->
+
+                <!-- Download Resume Button -->
+                <a href="#" class="block w-full bg-accent hover:bg-red-700 text-white font-bold py-3 px-4 rounded text-center transition duration-300">
+                    <i class="fa-solid fa-download mr-2"></i> Download Resume
+                </a>
+            </div>
+
+            <!-- Main Content -->
+            <div class="w-full md:w-3/4">
+                <!-- Desktop Header (hidden on mobile) -->
+                <div class="hidden md:block mb-8">
+                    <h1 class="text-4xl font-bold">{{ profile.name }}</h1>
+                    <h2 class="text-2xl text-accent mb-2">
+                      <span style="display: inline-block; transform: scaleX(-1)">D</span>iD
+                      {{ profile.role|title }}
+                    </h2>
+                    <p class="text-accent-2 mb-4">{{ profile.position }}</p>
+                    <p class="text-gray-400" style="text-align: justify;">
+                      {{ profile.objectives }}
+                    </p>
+                </div>
+
+                <div class="tabs">
+                    <!-- Navigation Tabs -->
+                    <div class="mb-8 border-b border-gray-800">
+                        <nav class="flex flex-wrap">
+                            <button class="tab-trigger active px-4 py-2 font-medium hover:text-accent" data-tab="projects">Projects</button>
+                            <button class="tab-trigger px-4 py-2 font-medium hover:text-accent" data-tab="experience">Experience</button>
+                            <button class="tab-trigger px-4 py-2 font-medium hover:text-accent" data-tab="skills">Skills</button>
+                            <!--button class="tab-trigger px-4 py-2 font-medium hover:text-accent" data-tab="testimonials">Educations</!--button-->
+                        </nav>
+                    </div>
+
+                    
+                      <div id="experience" class="tab-content pt-6 space-y-6">
+
+                        {% for exp in experience %}
+                            
+                            <div class="space-y-4">
+                              <div class="flex justify-between items-start">
+                                <div>
+                                  <h3 class="text-xl font-semibold">{{ exp.position }}</h3>
+                                  <p class="text-red-500">{{ exp.company }}</p>
+                                </div>
+                                <span class="bg-gray-600 text-gray-200 px-2 py-1 rounded-md text-sm">{{ exp.start_date }} - {{ exp.end_date|default:"Present" }}</span>
+                              </div>
+                              <ul class="list-disc pl-5 space-y-2 text-gray-400">
+                                <li  style="text-align: justify;">{{ exp.description }}</li>
+                              </ul>
+                            </div>
+
+                        {% empty %}
+                            <p>No experience records found.</p>
+                        {% endfor %}
+
+                      </div>
+                      
+                      <div id="projects" class="tab-content active pt-6 space-y-6">
+                        
+
+                          <div class="space-y-6">
+
+                            <h2 class="text-2xl font-bold mb-4">DiD Projects</h2>
+
+                            {% for project in involved_projects %}
+                              <div class="border border-gray-800 rounded-lg p-5 space-y-4">
+                                <div class="flex items-start justify-between">
+                                  <div>
+                                    <h3 class="text-xl font-semibold">
+                                      <a href="/view_projects/{{ project.id }}" target="_blank">
+                                      {{ project.project_name }}
+                                      </a>
+                                    </h3>
+                                    <p class="text-red-500">
+                                      as 
+                                      {% for dev in project.projectdeveloper_set.all %}
+                                        {% if dev.team == profile %}  {# Only show the logged-in user's role #}
+                                          {{ dev.role }}{% if not forloop.last %}, {% endif %}
+                                        {% endif %}
+                                      {% endfor %}
+                                    </p>
+                                  </div>
+                                  <div class="flex gap-2">
+                                    {% if project.link %}
+                                      <a href="{{ project.link }}" target="_blank" class="h-8 w-8 rounded-full border border-gray-600 flex items-center justify-center">
+                                        <i class="fas fa-external-link-alt h-4 w-4"></i>
+                                      </a>
+                                    {% endif %}
+                                  </div>
+                                </div>
+                                <p class="text-gray-400" style="text-align: justify;">
+                                  {{ project.description }}
+                                </p>
+                                <div class="flex flex-wrap gap-2">
+                                  Tech-stack: 
+                                  {% for tech in project.tech_stack %}
+                                    <span class="bg-gray-600 text-gray-200 px-2 py-1 rounded-md text-sm">{{ tech }}</span>
+                                  {% endfor %}
+                                </div>
+                                <div class="flex flex-wrap gap-2">
+                                  Features: 
+                                  {% for feature in project.features %}
+                                    <span class="bg-gray-600 text-gray-200 px-2 py-1 rounded-md text-sm">{{ feature }}</span>
+                                  {% endfor %}
+                                </div>
+
+                                <!-- Contributors -->
+                                <h4 class="text-lg font-semibold mt-4">Contributors:</h4>
+                                <div class="flex flex-wrap gap-4">
+                                  {% for dev in project.projectdeveloper_set.all %}
+                                    <div class="border border-gray-700 rounded-lg p-2 w-40 text-center">
+                                      <img src="{{ dev.team.get_photo_url }}" alt="{{ dev.team.name }}" class="w-auto h-12 rounded-full mx-auto">
+                                      <p class="text-accent-1 text-sm font-bold mt-2">{{ dev.team.name }}</p>
+                                      <p class="text-gray-400 text-xs">{{ dev.role }}</p>
+                                    </div>
+                                  {% endfor %}
+
+                                  <div class="border border-gray-700 rounded-lg p-2 w-40 text-center">
+                                    <img src="/media/images/did.png" alt="DiD" class="w-auto h-12 rounded-full mx-auto bg-white">
+                                    <p class="text-accent-1 text-sm font-bold">Founders, Experts, Members, & Alumni</p>
+                                    <p class="text-gray-400 text-xs">for Implementation, Critic, Support, & Maintenance</p>
+                                  </div>
+
+                                </div>
+
+                                <!--div class="border border-gray-700 rounded-lg p-3 w-full text-center mt-4">
+                                  <p class="text-white font-bold">All DiD Members</p>
+                                  <p class="text-gray-400 text-sm">Maintenance Contributors</p>
+                                </!--div-->
+
+                              </div>
+                            {% empty %}
+                              <p>No projects listed.</p>
+                            {% endfor %}
+                            
+
+                            <h2 class="text-2xl font-bold mb-4">Personal Projects</h2>
+
+                            {% for project in projects %}
+
+                              <div class="border border-gray-800 rounded-lg p-5 space-y-4">
+                                <div class="flex items-start justify-between">
+                                  <div>
+                                    <h3 class="text-xl font-semibold">{{ project.project_name }}</h3>
+                                  </div>
+                                  <div class="flex gap-2">
+                                    <a href="{{ project.project_link }}" target="_blank" class="h-8 w-8 rounded-full border border-gray-600 flex items-center justify-center">
+                                      <i class="fas fa-external-link-alt h-4 w-4"></i>
+                                    </a>
+                                    {% comment %} <a href="#" class="h-8 w-8 rounded-full border border-gray-600 flex items-center justify-center">
+                                      <i class="fab fa-github h-4 w-4"></i>
+                                    </a> {% endcomment %}
+                                  </div>
+                                </div>
+                                <p class="text-gray-400">
+                                  {{ project.description }}
+                                </p>
+
+                                <div class="flex flex-wrap gap-2">
+                                  Tech-stack: 
+                                  {% for tech in project.tech_stack %}
+                                    <span class="bg-gray-600 text-gray-200 px-2 py-1 rounded-md text-sm">{{ tech }}</span>
+                                  {% endfor %}
+                                </div>
+                                <div class="flex flex-wrap gap-2">
+                                  Features: 
+                                  {% for feature in project.features %}
+                                    <span class="bg-gray-600 text-gray-200 px-2 py-1 rounded-md text-sm">{{ feature }}</span>
+                                  {% endfor %}
+                                </div>
+                                
+                              </div>
+                              
+                            {% empty %}
+                                <p>No personal projects listed.</p>
+                            {% endfor %}
+
+                          </div>
+                        
+                      </div>
+                      
+                      <div id="skills" class="tab-content pt-6">
+                        <div class="space-y-6">
+                          <div>
+                            <h3 class="text-xl font-semibold mb-4">Technical Skills</h3>
+                            <div class="flex flex-wrap gap-2">
+
+                              {% for skill in profile.skills %}
+                                  <span class="bg-red-500 hover:bg-red-600 px-4 py-2 text-base rounded-md">{{ skill }}</span>
+                              {% empty %}
+                                  <p>No skills listed.</p>
+                              {% endfor %}
+
+                            </div>
+                          </div>
+                          
+                          <!--div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                              <h3 class="text-xl font-semibold mb-4">Frontend Development</h3>
+                              <div class="space-y-3">
+                                <div class="space-y-1">
+                                  <div class="flex justify-between">
+                                    <span>React/Next.js</span>
+                                    <span>95%</span>
+                                  </div>
+                                  <div class="progress">
+                                    <div class="progress-bar" style="width: 95%"></div>
+                                  </div>
+                                </div>
+                                <div class="space-y-1">
+                                  <div class="flex justify-between">
+                                    <span>TypeScript</span>
+                                    <span>90%</span>
+                                  </div>
+                                  <div class="progress">
+                                    <div class="progress-bar" style="width: 90%"></div>
+                                  </div>
+                                </div>
+                                <div class="space-y-1">
+                                  <div class="flex justify-between">
+                                    <span>CSS/Tailwind</span>
+                                    <span>85%</span>
+                                  </div>
+                                  <div class="progress">
+                                    <div class="progress-bar" style="width: 85%"></div>
+                                  </div>
+                                </div>
+                                <div class="space-y-1">
+                                  <div class="flex justify-between">
+                                    <span>Vue.js</span>
+                                    <span>80%</span>
+                                  </div>
+                                  <div class="progress">
+                                    <div class="progress-bar" style="width: 80%"></div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                            
+                            <div>
+                              <h3 class="text-xl font-semibold mb-4">Backend Development</h3>
+                              <div class="space-y-3">
+                                <div class="space-y-1">
+                                  <div class="flex justify-between">
+                                    <span>Node.js</span>
+                                    <span>95%</span>
+                                  </div>
+                                  <div class="progress">
+                                    <div class="progress-bar" style="width: 95%"></div>
+                                  </div>
+                                </div>
+                                <div class="space-y-1">
+                                  <div class="flex justify-between">
+                                    <span>Python</span>
+                                    <span>90%</span>
+                                  </div>
+                                  <div class="progress">
+                                    <div class="progress-bar" style="width: 90%"></div>
+                                  </div>
+                                </div>
+                                <div class="space-y-1">
+                                  <div class="flex justify-between">
+                                    <span>SQL/NoSQL</span>
+                                    <span>85%</span>
+                                  </div>
+                                  <div class="progress">
+                                    <div class="progress-bar" style="width: 85%"></div>
+                                  </div>
+                                </div>
+                                <div class="space-y-1">
+                                  <div class="flex justify-between">
+                                    <span>GraphQL</span>
+                                    <span>80%</span>
+                                  </div>
+                                  <div class="progress">
+                                    <div class="progress-bar" style="width: 80%"></div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+
+                          </!--div-->
+
+
+                        </div>
+                      </div>
+                      
+                      <!--div id="testimonials" class="tab-content pt-6">
+                        <div class="grid gap-6 md:grid-cols-2">
+
+                          <div class="border border-gray-800 rounded-lg p-5 space-y-4">
+                            <div class="flex items-center gap-4">
+                              <div class="w-12 h-12 rounded-full bg-gray-700 flex items-center justify-center text-xl font-bold">
+                                JD
+                              </div>
+                              <div>
+                                <h3 class="font-semibold">John Doe</h3>
+                                <p class="text-sm text-gray-400">CEO, TechCorp</p>
+                              </div>
+                            </div>
+                            <p class="text-gray-300 italic">
+                              "Wilfred is an exceptional developer and leader. His technical expertise and 
+                              ability to manage complex projects made him invaluable to our team. He consistently 
+                              delivered high-quality solutions ahead of schedule."
+                            </p>
+                          </div>
+                          
+                        </div>
+                      </!--div-->
+
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Theme Toggle Script -->
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+          const themeToggle = document.getElementById('theme-toggle');
+          const themeIcon = document.getElementById('theme-icon');
+          const htmlElement = document.documentElement;
+          
+          // Check for saved theme preference, default to dark if none
+          const savedTheme = localStorage.getItem('theme');
+          
+          // Set initial theme - default to dark unless explicitly set to light
+          if (savedTheme === 'light') {
+              htmlElement.classList.remove('dark');
+              themeIcon.classList.remove('fa-sun');
+              themeIcon.classList.add('fa-moon');
+          } else {
+              // Default to dark mode
+              htmlElement.classList.add('dark');
+              themeIcon.classList.remove('fa-moon');
+              themeIcon.classList.add('fa-sun');
+              // If no theme was set before, save dark as the default
+              if (!savedTheme) {
+                  localStorage.setItem('theme', 'dark');
+              }
+          }
+          
+          // Toggle theme on button click
+          themeToggle.addEventListener('click', function() {
+              if (htmlElement.classList.contains('dark')) {
+                  // Switch to light mode
+                  htmlElement.classList.remove('dark');
+                  themeIcon.classList.remove('fa-sun');
+                  themeIcon.classList.add('fa-moon');
+                  localStorage.setItem('theme', 'light');
+              } else {
+                  // Switch to dark mode
+                  htmlElement.classList.add('dark');
+                  themeIcon.classList.remove('fa-moon');
+                  themeIcon.classList.add('fa-sun');
+                  localStorage.setItem('theme', 'dark');
+              }
+          });
+      });
+    </script>
+
+      <script>
+        // Tab functionality
+        document.addEventListener('DOMContentLoaded', function() {
+          const tabTriggers = document.querySelectorAll('.tab-trigger');
+          const tabContents = document.querySelectorAll('.tab-content');
+          
+          tabTriggers.forEach(trigger => {
+            trigger.addEventListener('click', () => {
+              // Remove active class from all triggers and contents
+              tabTriggers.forEach(t => t.classList.remove('active'));
+              tabContents.forEach(c => c.classList.remove('active'));
+              
+              // Add active class to clicked trigger and corresponding content
+              trigger.classList.add('active');
+              const tabId = trigger.getAttribute('data-tab');
+              document.getElementById(tabId).classList.add('active');
+            });
+          });
+        });
+      </script>
+
+</body>
+</html>

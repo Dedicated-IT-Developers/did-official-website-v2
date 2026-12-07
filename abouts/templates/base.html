@@ -1,0 +1,442 @@
+{% load static %} 
+
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DiD - Dedicated IT Developers</title>
+    <link rel="icon" type="image/x-icon" href="/media/favicon.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            DEFAULT: 'var(--color-primary)',
+                            hover: 'var(--color-primary-hover)'
+                        },
+                        background: {
+                            DEFAULT: 'var(--color-background)',
+                            secondary: 'var(--color-background-secondary)'
+                        },
+                        text: {
+                            DEFAULT: 'var(--color-text)',
+                            secondary: 'var(--color-text-secondary)'
+                        },
+                        border: 'var(--color-border)'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            /* Light theme variables */
+            --color-primary: #EF4444;
+            --color-primary-hover: #DC2626;
+            --color-background: #f8fafc;
+            --color-background-secondary: #f1f5f9;
+            --color-text: #1e293b;
+            --color-text-secondary: #475569;
+            --color-border: #e2e8f0;
+        }
+
+        .dark {
+            /* Dark theme variables */
+            --color-primary: #EF4444;
+            --color-primary-hover: #DC2626;
+            --color-background: #000000;
+            --color-background-secondary: #111827;
+            --color-text: #ffffff;
+            --color-text-secondary: #9ca3af;
+            --color-border: #374151;
+        }
+
+        .writing-mode-vertical {
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            transform: rotate(180deg);
+        }
+
+        .active {
+            color: var(--color-text) !important;
+            font-weight: bold;
+            border-bottom: 2px solid var(--color-primary);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 1s ease-out forwards;
+        }
+
+        .hover-scale {
+            transition: transform 0.2s;
+        }
+
+        .hover-scale:hover {
+            transform: scale(1.05);
+        }
+
+        .bg-effect {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .bg-effect::before,
+        .bg-effect::after,
+        .bg-effect .gradient-1,
+        .bg-effect .gradient-2 {
+            content: '';
+            position: absolute;
+            width: 100vw;
+            height: 100vh;
+            opacity: 0.3;
+            filter: blur(30px);
+            pointer-events: none;
+        }
+
+        .dark .bg-effect::before {
+            background: radial-gradient(circle, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0) 70%);
+            top: -50%;
+            left: -50%;
+        }
+
+        .dark .bg-effect::after {
+            background: radial-gradient(circle, rgba(255,0,0,0.4) 0%, rgba(255,0,0,0) 70%);
+            bottom: -50%;
+            right: -50%;
+        }
+
+        .dark .bg-effect .gradient-1 {
+            background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, rgba(255,255,255,0) 70%);
+            top: 0;
+            left: 25%;
+        }
+
+        .dark .bg-effect .gradient-2 {
+            background: radial-gradient(circle, rgba(255,0,0,0.3) 0%, rgba(255,0,0,0) 70%);
+            bottom: 0;
+            right: 25%;
+        }
+
+        .light .bg-effect::before {
+            background: radial-gradient(circle, rgba(239,68,68,0.2) 0%, rgba(239,68,68,0) 70%);
+            top: -50%;
+            left: -50%;
+        }
+
+        .light .bg-effect::after {
+            background: radial-gradient(circle, rgba(239,68,68,0.2) 0%, rgba(239,68,68,0) 70%);
+            bottom: -50%;
+            right: -50%;
+        }
+
+        .light .bg-effect .gradient-1 {
+            background: radial-gradient(circle, rgba(239,68,68,0.1) 0%, rgba(239,68,68,0) 70%);
+            top: 0;
+            left: 25%;
+        }
+
+        .light .bg-effect .gradient-2 {
+            background: radial-gradient(circle, rgba(239,68,68,0.1) 0%, rgba(239,68,68,0) 70%);
+            bottom: 0;
+            right: 25%;
+        }
+
+        .flip-text {
+            display: inline-block;
+            transform: scaleX(-1);
+        }
+
+        /* Theme toggle switch */
+        .theme-toggle {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 30px;
+        }
+
+        .theme-toggle input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .theme-toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #374151;
+            transition: .4s;
+            border-radius: 30px;
+        }
+
+        .theme-toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 22px;
+            width: 22px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        .theme-toggle input:checked + .theme-toggle-slider {
+            background-color: #EF4444;
+        }
+
+        .theme-toggle input:checked + .theme-toggle-slider:before {
+            transform: translateX(30px);
+        }
+
+        .theme-toggle-icon {
+            position: absolute;
+            top: 6px;
+            font-size: 14px;
+            transition: .4s;
+            color: white;
+        }
+
+        .theme-toggle-icon.sun {
+            left: 8px;
+            opacity: 0;
+        }
+
+        .theme-toggle-icon.moon {
+            right: 8px;
+            opacity: 1;
+        }
+
+        .theme-toggle input:checked + .theme-toggle-slider .theme-toggle-icon.sun {
+            opacity: 1;
+        }
+
+        .theme-toggle input:checked + .theme-toggle-slider .theme-toggle-icon.moon {
+            opacity: 0;
+        }
+
+        @media (max-width: 768px) {
+            .writing-mode-vertical {
+                display: none;
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Transition for theme switching */
+        body, .bg-background, .bg-background-secondary, .text-text, .text-text-secondary, .border-border {
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+        }
+
+    </style>
+
+    {% block headaddons %}
+
+    {% endblock headaddons %}
+
+</head>
+
+<body class="bg-background text-text min-h-screen overflow-x-hidden">
+
+    {% block navbar %}
+
+        {% include "partials/navbar.html" %}
+
+    {% endblock navbar %}
+
+
+    <div id="overlay" class="fixed inset-0 bg-black/50 z-40 hidden"></div>
+
+    {% block navbarmobile %}
+
+        {% include "partials/navbar-mobile.html" %}
+
+    {% endblock navbarmobile %}
+
+    <!-- Side Year -->
+    <div class="fixed left-8 top-1/2 -translate-y-1/2 z-40">
+        <div class="flex flex-col gap-20 animate-fade-in">
+            <div class="writing-mode-vertical text-red-600 text-2xl font-bold tracking-widest">
+                &copy; 2024
+            </div>
+            <div class="writing-mode-vertical text-gray-600 uppercase tracking-widest space-y-8">
+                <span>Dedicated</span>
+                <span>IT</span>
+                <span>Developers</span>
+            </div>
+        </div>
+    </div>
+
+    {% block content %}
+
+
+    {% endblock content %}
+
+    {% include "partials/footer.html" %}
+
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="fixed bottom-8 right-8 bg-primary hover:bg-primary-hover text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg transition-all duration-300 opacity-0 invisible">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            // Theme toggle functionality
+            const themeToggle = document.getElementById("theme-toggle");
+            const mobileThemeToggle = document.getElementById("mobile-theme-toggle");
+            const htmlElement = document.documentElement;
+            
+            // Check for saved theme preference or use system preference
+            const savedTheme = localStorage.getItem("theme");
+            const systemPrefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+            
+            // Set initial theme
+            if (savedTheme === "light") {
+                htmlElement.classList.remove("dark");
+                htmlElement.classList.add("light");
+                themeToggle.checked = true;
+                if (mobileThemeToggle) mobileThemeToggle.checked = true;
+            } else if (savedTheme === "dark" || systemPrefersDark) {
+                htmlElement.classList.add("dark");
+                htmlElement.classList.remove("light");
+                themeToggle.checked = false;
+                if (mobileThemeToggle) mobileThemeToggle.checked = false;
+            }
+            
+            // Theme toggle event listeners
+            themeToggle.addEventListener("change", toggleTheme);
+            if (mobileThemeToggle) {
+                mobileThemeToggle.addEventListener("change", toggleTheme);
+            }
+            
+            function toggleTheme(e) {
+                if (e.target.checked) {
+                    htmlElement.classList.remove("dark");
+                    htmlElement.classList.add("light");
+                    localStorage.setItem("theme", "light");
+                    
+                    // Sync the other toggle
+                    if (e.target === themeToggle && mobileThemeToggle) {
+                        mobileThemeToggle.checked = true;
+                    } else if (e.target === mobileThemeToggle) {
+                        themeToggle.checked = true;
+                    }
+                } else {
+                    htmlElement.classList.add("dark");
+                    htmlElement.classList.remove("light");
+                    localStorage.setItem("theme", "dark");
+                    
+                    // Sync the other toggle
+                    if (e.target === themeToggle && mobileThemeToggle) {
+                        mobileThemeToggle.checked = false;
+                    } else if (e.target === mobileThemeToggle) {
+                        themeToggle.checked = false;
+                    }
+                }
+            }
+            
+            // Mobile menu functionality
+            const menuBtn = document.getElementById("mobile-menu-btn");
+            const sidebar = document.getElementById("mobile-sidebar");
+            const closeBtn = document.getElementById("close-sidebar");
+            const overlay = document.getElementById("overlay");
+    
+            menuBtn.addEventListener("click", function () {
+                sidebar.classList.remove("-translate-x-full");
+                overlay.classList.remove("hidden");
+            });
+    
+            closeBtn.addEventListener("click", function () {
+                sidebar.classList.add("-translate-x-full");
+                overlay.classList.add("hidden");
+            });
+    
+            overlay.addEventListener("click", function () {
+                sidebar.classList.add("-translate-x-full");
+                overlay.classList.add("hidden");
+            });
+            
+            // Navbar background change on scroll
+            const navbar = document.getElementById('navbar');
+            
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('bg-background/80', 'backdrop-blur-sm', 'border-b', 'border-border');
+                } else {
+                    navbar.classList.remove('bg-background/80', 'backdrop-blur-sm', 'border-b', 'border-border');
+                }
+                
+                // Back to top button visibility
+                const backToTopButton = document.getElementById('back-to-top');
+                if (window.scrollY > 300) {
+                    backToTopButton.classList.remove('opacity-0', 'invisible');
+                    backToTopButton.classList.add('opacity-100', 'visible');
+                } else {
+                    backToTopButton.classList.add('opacity-0', 'invisible');
+                    backToTopButton.classList.remove('opacity-100', 'visible');
+                }
+            });
+            
+            // Initialize navbar state
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-background/80', 'backdrop-blur-sm', 'border-b', 'border-border');
+            }
+            
+            // Back to top button functionality
+            const backToTopButton = document.getElementById('back-to-top');
+            backToTopButton.addEventListener('click', function() {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+            
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 100,
+                            behavior: 'smooth'
+                        });
+                        
+                        // Close mobile menu if open
+                        if (!sidebar.classList.contains('-translate-x-full')) {
+                            sidebar.classList.add('-translate-x-full');
+                            overlay.classList.add('hidden');
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+
+    {% block jsaddons %}
+    {% endblock jsaddons %}
+
+</body>
+</html>
+

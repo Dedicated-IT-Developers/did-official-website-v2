@@ -1,0 +1,818 @@
+{% extends "base.html" %} 
+
+{% load static %} 
+
+  {% block headaddons %}
+    <style>
+
+        
+        /* Corousel */
+        
+        .carousel-container {
+            perspective: 1500px;
+            transform-style: preserve-3d;
+            position: relative;
+            margin: 0 auto;
+            contain: layout size;
+            width: 100%;
+            max-width: 850px;
+            height: 360px;
+        }
+
+        .carousel-item {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            transition: all 0.8s cubic-bezier(0.4, 0.0, 0.2, 1);
+            opacity: 0;
+            overflow: hidden;
+            will-change: transform, opacity;
+        }
+
+        .carousel-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .carousel-item.active {
+            opacity: 1;
+            transform: translateX(0) translateZ(100px) scale(1.1);
+            z-index: 2;
+        }
+
+        .carousel-item.prev {
+            opacity: 0.6;
+            transform: translateX(-30%) translateZ(0) scale(0.85);
+            z-index: 1;
+        }
+
+        .carousel-item.next {
+            opacity: 0.6;
+            transform: translateX(30%) translateZ(0) scale(0.85);
+            z-index: 1;
+        }
+
+        .carousel-nav {
+            position: relative;
+            right: 20px;
+            top: 32%;
+            transform: translateY(-50%);
+            width: 100px;
+            height: 400px;
+            z-index: 60;
+            pointer-events: all;
+        }
+
+        .carousel-nav .flex-col {
+            gap: 4px;
+        }
+
+        .carousel-nav .thumbnail {
+            position: absolute;
+            right: 0;
+            width: 65px;
+            height: 65px;
+            transition: all 0.3s ease-out;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 0, 0, 0.3);
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .carousel-nav .thumbnail:hover {
+            transform: scale(1.1) translateX(-10px);
+        }
+
+        .thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.3s ease;
+        }
+
+        .thumbnail.active {
+            transform: scale(1.3);
+            border: 3px solid red;
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.9);
+        }
+
+        @media (max-width: 1024px) {
+            .carousel-container {
+                height: 300px;
+                max-width: 90%;
+            }
+            
+            .carousel-item.active {
+                transform: translateX(0) translateZ(50px) scale(1.05);
+            }
+
+            .did-text-effect {
+                font-size: 15rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .carousel-container {
+                height: 80px; 
+                max-width: 100%;
+                margin-top: 60px; 
+                margin-bottom: 160px;
+                top: 100px;
+            }
+            
+            .carousel-item.active {
+                transform: translateX(0) translateZ(20px) scale(1.02);
+            }
+            
+            .carousel-item.prev {
+                transform: translateX(-15%) translateZ(0) scale(0.95);
+            }
+            
+            .carousel-item.next {
+                transform: translateX(15%) translateZ(0) scale(0.95);
+            }
+
+            .carousel-nav {
+                position: absolute;
+                top: 80px; 
+                left: 0;
+                right: 0;
+                width: 100%;
+                height: auto;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                gap: 8px;
+                transform: none;
+                z-index: 30;
+                padding: 10px 0;
+                background: rgba(0, 0, 0, 0.5);
+                -webkit-backdrop-filter: blur(8px);
+                backdrop-filter: blur(8px);
+            }
+
+            .carousel-nav .flex-col {
+                flex-direction: row;
+                gap: 12px;
+                padding: 0 20px;
+            }
+
+            .carousel-nav .thumbnail {
+                position: relative;
+                width: 35px;  
+                height: 35px;  
+            }
+
+            .writing-mode-vertical {
+                display: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .carousel-container {
+                height: 60px; 
+                max-width: 100%;
+                margin-top: 50px;
+                margin-bottom: 180px;
+            }
+            
+            .carousel-item.active {
+                transform: translateX(0) translateZ(20px) scale(1.02);
+            }
+            
+            .carousel-item.prev {
+                transform: translateX(-15%) translateZ(0) scale(0.95);
+            }
+            
+            .carousel-item.next {
+                transform: translateX(15%) translateZ(0) scale(0.95);
+            }
+
+            .carousel-nav .thumbnail {
+                width: 25px;  
+                height: 25px; 
+            }
+
+            #prev-btn, #next-btn {
+                padding: 15px;
+                font-size: 1.5rem;
+            }
+
+            .did-text-effect {
+                font-size: 6rem;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .carousel-container {
+                height: 50px;  
+                margin-top: 45px;
+                margin-bottom: 200px; 
+            }
+            
+            .carousel-item.prev,
+            .carousel-item.next {
+                opacity: 0.4;
+            }
+        }
+
+        @media (hover: none) {
+            .carousel-nav .thumbnail {
+                transition: transform 0.2s ease;
+            }
+            
+            .carousel-nav .thumbnail:active {
+                transform: scale(1.2);
+            }
+            
+            #mobile-menu-btn,
+            #close-sidebar {
+                padding: 12px;
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        @keyframes slide {
+            from { transform: translateX(0); }
+            to { transform: translateX(-100%); }
+        }
+        .animate-slide {
+            display: flex;
+            animation: slide 10s linear infinite;
+        }
+        @media (min-width: 768px) {
+            .animate-slide {
+                animation: none; /* Disable animation on md+ devices */
+            }
+        }
+
+        /* Star rating */
+        .star-filled {
+            color: #FFD700;
+        }
+        .star-empty {
+            color: #4B5563;
+        }
+
+        /* Testimonial card hover effect */
+        .testimonial-card {
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            border-color: #EF4444;
+        }
+
+        /* News card hover effect */
+        .news-card {
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+        .news-card:hover {
+            transform: translateY(-5px);
+            border-color: #EF4444;
+        }
+        .news-card img {
+            transition: transform 0.5s ease;
+        }
+        .news-card:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Feature card hover effect */
+        .feature-card {
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+        .feature-card:hover {
+            transform: scale(1.05);
+            border-color: #EF4444;
+        }
+
+        /* Award item hover effect */
+        .award-item {
+            transition: transform 0.3s ease;
+        }
+        .award-item:hover {
+            transform: scale(1.05);
+        }
+
+    </style>
+  {% endblock headaddons %}
+
+{% block content %}
+
+<div class="h-screen relative flex items-center justify-center bg-effect">
+    <div class="absolute inset-0 "></div>
+
+    <div class="gradient-1"></div>
+    <div class="gradient-2"></div>
+
+    <div class="absolute inset-0 flex items-center justify-center">
+        <div class="text-[20rem] font-bold text-transparent flex gap-4 did-text-effect">
+            <span class="flip-text">D</span>iD
+        </div>
+    </div>
+
+    
+    <div class="relative w-full max-w-5xl mx-auto px-4">
+    <div class="relative animate-fade-in">
+        <div class="relative w-[800px] h-[450px] mx-auto carousel-container overflow-visible">
+            <!-- Carousel items will be dynamically inserted here -->
+        </div>
+    
+        <!-- Next at Previous   -->
+        <button id="prev-btn"
+            class="absolute top-1/2 left-4 md:left-6 transform -translate-y-1/2 
+                    text-white p-4 md:p-5 text-2xl rounded-full 
+                shadow-lg hover:text-red-500 hover:scale-110 transition"
+            aria-label="Previous slide">
+            &#10094; 
+        </button>
+
+        <button id="next-btn"
+            class="absolute top-1/2 right-4 md:right-6 transform -translate-y-1/2 
+                    text-white p-4 md:p-5 text-2xl rounded-full 
+                shadow-lg hover:text-red-500 hover:scale-110 transition"
+            aria-label="Next slide">
+            &#10095; 
+        </button>
+
+    </div>
+    </div>
+
+    <div class="carousel-nav">
+        <div class="flex flex-col gap-8">
+
+            {% for slider in sliders %}
+                <div class="thumbnail" data-index="0">
+                    <img src="{{ slider.slider_image.url|safe }}" alt="Slider {{ slider.id|safe }}" class="w-full h-full object-cover">
+                </div>
+            {% endfor %}
+            
+        </div>
+    </div>
+</div>
+
+
+<!-- Hero Section -->
+<section class="pt-32 pb-16 md:pt-40 md:pb-20 bg-background dark:bg-gradient-to-b dark:from-black dark:to-gray-900 relative overflow-hidden">
+    <div class="absolute inset-0 bg-effect opacity-30"></div>
+    <div class="container mx-auto px-4 relative z-10">
+        <div class="max-w-4xl mx-auto text-center">
+            <h1 class="text-5xl md:text-7xl font-bold mb-6">
+                Dedicated <span class="text-primary">IT</span> Developers
+            </h1>
+            <p class="text-xl text-text-secondary mb-8 max-w-3xl mx-auto">
+                We are a team of passionate developers dedicated to creating innovative and high-quality technology solutions for schools, organizations, and communities.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="/projects" class="bg-primary hover:bg-primary-hover text-white font-bold py-3 px-8 rounded-lg transition-colors duration-300">
+                    Our Projects
+                </a>
+                <a href="/about" class="bg-transparent hover:bg-text/10 text-text border border-text font-bold py-3 px-8 rounded-lg transition-colors duration-300">
+                    About Us
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- About Section -->
+<section class="py-16 bg-background dark:bg-black">
+    <div class="container mx-auto px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-3xl font-bold mb-6">About <span class="text-primary">DiD</span></h2>
+                    <p class="text-text-secondary mb-6">
+                        DiD (Dedicated IT Developers) is a passionate community of aspiring IT professionals committed to building innovative and impactful software solutions. Established in 2024 within the BSIT Department, DiD was formed to bridge the gap between academic learning and real-world development through collaborative, project-based experiences.
+                    </p>
+                    <p class="text-text-secondary mb-6">
+                        Driven by curiosity, creativity, and a shared vision for digital transformation, our team of student developers works alongside faculty mentors to design, develop, and maintain systems that streamline departmental operations, support student services, and enhance overall productivity.
+                    </p>
+                    <p class="text-text-secondary mb-6">
+                        To empower future IT professionals through hands-on development of meaningful software solutions that address real-world challenges, promote innovation within the academic environment, and prepare members for success in the tech industry.
+                    </p>
+                    <!--div class="grid grid-cols-2 gap-6 mb-6">
+                        <div>
+                            <div class="text-3xl font-bold text-primary mb-2">200+</div>
+                            <p class="text-text-secondary">Projects Completed</p>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-bold text-primary mb-2">50+</div>
+                            <p class="text-text-secondary">Team Members</p>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-bold text-primary mb-2">15+</div>
+                            <p class="text-text-secondary">Countries Served</p>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-bold text-primary mb-2">98%</div>
+                            <p class="text-text-secondary">Client Satisfaction</p>
+                        </div>
+                    </!--div-->
+                    <a href="/about" class="inline-block bg-primary hover:bg-primary-hover text-white font-bold py-3 px-8 rounded-lg transition-colors duration-300">
+                        History
+                    </a>
+                </div>
+                <div class="relative">
+                    <div class="aspect-video bg-background-secondary dark:bg-gray-900/30 backdrop-blur-sm border border-border rounded-lg overflow-hidden">
+                        <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-4BVGN9v6owBnpUyvv9LcvSppLU3dzH.png" alt="DiD Team" class="w-full h-full object-cover">
+                    </div>
+                    <!--div class="absolute -bottom-6 -right-6 bg-primary text-white p-4 rounded-lg">
+                        <div class="text-2xl font-bold">5+ Years</div>
+                        <div class="text-sm">of Dedications</div>
+                    </!--div-->
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% comment %} <!-- Awards Section -->
+<section class="py-20 bg-background dark:bg-gradient-to-b dark:from-black dark:to-gray-900 relative overflow-hidden border-t ">
+    <div class="container mx-auto px-4">
+        <div class="text-center mb-16">
+            <i class="fas fa-award text-red-500 text-4xl mb-4"></i>
+            <h2 class="text-4xl md:text-5xl font-bold mb-4">
+                <span class="text-red-500">Recognition</span> & Awards
+            </h2>
+            <p class="text-gray-400 max-w-2xl mx-auto">
+                Our commitment to excellence has been recognized by various organizations and institutions. We take pride in our achievements and strive to continue delivering high-quality solutions that make a difference.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+
+            <div class="award-item text-center p-6">
+                <div class="w-24 h-24 mx-auto mb-4 bg-white rounded-full flex items-center justify-center border-2 border-red-500 shadow-lg">
+                    <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-4BVGN9v6owBnpUyvv9LcvSppLU3dzH.png" alt="Award 1" class="w-16 h-16 object-contain">
+                </div>
+                <h3 class="font-bold mb-2">Best Development Team</h3>
+                <p class="text-sm text-gray-400">TechAwards 2024</p>
+            </div>
+            
+            <div class="award-item text-center p-6">
+                <div class="w-24 h-24 mx-auto mb-4 bg-white rounded-full flex items-center justify-center border-2 border-red-500 shadow-lg">
+                    <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-4BVGN9v6owBnpUyvv9LcvSppLU3dzH.png" alt="Award 2" class="w-16 h-16 object-contain">
+                </div>
+                <h3 class="font-bold mb-2">Innovation Excellence</h3>
+                <p class="text-sm text-gray-400">Digital Summit 2023</p>
+            </div>
+            <div class="award-item text-center p-6">
+                <div class="w-24 h-24 mx-auto mb-4 bg-white rounded-full flex items-center justify-center border-2 border-red-500 shadow-lg">
+                    <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-4BVGN9v6owBnpUyvv9LcvSppLU3dzH.png" alt="Award 3" class="w-16 h-16 object-contain">
+                </div>
+                <h3 class="font-bold mb-2">Client Satisfaction</h3>
+                <p class="text-sm text-gray-400">DevExcellence 2024</p>
+            </div>
+            <div class="award-item text-center p-6">
+                <div class="w-24 h-24 mx-auto mb-4 bg-white rounded-full flex items-center justify-center border-2 border-red-500 shadow-lg">
+                    <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-4BVGN9v6owBnpUyvv9LcvSppLU3dzH.png" alt="Award 4" class="w-16 h-16 object-contain">
+                </div>
+                <h3 class="font-bold mb-2">Top IT Employer</h3>
+                <p class="text-sm text-gray-400">TechTalent 2025</p>
+            </div>
+
+            <div class="award-item text-center p-6">
+                <div class="w-24 h-24 mx-auto mb-4 bg-white rounded-full flex items-center justify-center border-2 border-red-500 shadow-lg">
+                    <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-4BVGN9v6owBnpUyvv9LcvSppLU3dzH.png" alt="Award 1" class="w-16 h-16 object-contain">
+                </div>
+                <h3 class="font-bold mb-2">Best Development Team</h3>
+                <p class="text-sm text-gray-400">TechAwards 2024</p>
+            </div>
+            <div class="award-item text-center p-6">
+                <div class="w-24 h-24 mx-auto mb-4 bg-white rounded-full flex items-center justify-center border-2 border-red-500 shadow-lg">
+                    <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-4BVGN9v6owBnpUyvv9LcvSppLU3dzH.png" alt="Award 2" class="w-16 h-16 object-contain">
+                </div>
+                <h3 class="font-bold mb-2">Innovation Excellence</h3>
+                <p class="text-sm text-gray-400">Digital Summit 2023</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- News Section -->
+<section class="py-20 bg-gradient-to-b from-gray-900 to-black border-t">
+    <div class="container mx-auto px-4">
+        <div class="flex items-center justify-between mb-12">
+            <h2 class="text-3xl md:text-4xl font-bold text-white ">
+                <i class="fas fa-newspaper text-white mr-2"></i>
+                Latest <span class="text-red-500">News</span>
+            </h2>
+            <a href="news.html" class="text-red-500 hover:text-red-400 flex items-center">
+                All news <i class="fas fa-arrow-right ml-2"></i>
+            </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- News 1 -->
+            <div class="news-card bg-gray-900/30 backdrop-blur-sm border border-gray-800 rounded-lg overflow-hidden">
+                <div class="h-48 overflow-hidden">
+                    <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-4BVGN9v6owBnpUyvv9LcvSppLU3dzH.png" alt="AI Development" class="w-full h-full object-cover">
+                </div>
+                <div class="p-6">
+                    <div class="text-sm text-red-500 mb-2">April 10, 2025</div>
+                    <h3 class="text-xl font-bold mb-3 text-white">DiD Launches New AI Development Division</h3>
+                    <p class="text-gray-400 mb-4">Expanding our capabilities to include specialized AI development services for enterprise clients.</p>
+                    <a href="news/1.html" class="text-red-500 hover:text-red-400 inline-flex items-center">
+                        Read more <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- News 2 -->
+            <div class="news-card bg-gray-900/30 backdrop-blur-sm border border-gray-800 rounded-lg overflow-hidden">
+                <div class="h-48 overflow-hidden">
+                    <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-4BVGN9v6owBnpUyvv9LcvSppLU3dzH.png" alt="Partnership" class="w-full h-full object-cover">
+                </div>
+                <div class="p-6">
+                    <div class="text-sm text-red-500 mb-2">March 28, 2025</div>
+                    <h3 class="text-xl font-bold mb-3">Partnership Announcement with CloudTech Solutions</h3>
+                    <p class="text-gray-400 mb-4">Strategic partnership to deliver integrated cloud and development services to global markets.</p>
+                    <a href="news/2.html" class="text-red-500 hover:text-red-400 inline-flex items-center">
+                        Read more <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- News 3 -->
+            <div class="news-card bg-gray-900/30 backdrop-blur-sm border border-gray-800 rounded-lg overflow-hidden">
+                <div class="h-48 overflow-hidden">
+                    <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-4BVGN9v6owBnpUyvv9LcvSppLU3dzH.png" alt="Award" class="w-full h-full object-cover">
+                </div>
+                <div class="p-6">
+                    <div class="text-sm text-red-500 mb-2">February 15, 2025</div>
+                    <h3 class="text-xl font-bold mb-3">DiD Recognized as Top Development Team of 2024</h3>
+                    <p class="text-gray-400 mb-4">Industry award acknowledges our commitment to excellence and innovation in IT development.</p>
+                    <a href="news/3.html" class="text-red-500 hover:text-red-400 inline-flex items-center">
+                        Read more <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section> {% endcomment %}
+
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        function updateArrowColors() {
+            const prevBtn = document.getElementById("prev-btn");
+            const nextBtn = document.getElementById("next-btn");
+            
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+            const currentSlide = document.querySelector('.carousel-item.active img');
+            
+            if (!currentSlide) return;
+            
+            canvas.width = currentSlide.width;
+            canvas.height = currentSlide.height;
+            
+            ctx.drawImage(currentSlide, 0, 0, canvas.width, canvas.height);
+            
+            function isLightColor(x, y) {
+                const pixel = ctx.getImageData(x, y, 1, 1).data;
+                const brightness = (pixel[0] * 299 + pixel[1] * 587 + pixel[2] * 114) / 1000;
+                return brightness > 128;
+            }
+            
+            const leftX = canvas.width * 0.1;  
+            const centerY = canvas.height * 0.5;  
+            const isLeftAreaLight = isLightColor(leftX, centerY);
+            
+
+            const rightX = canvas.width * 0.9; 
+            const isRightAreaLight = isLightColor(rightX, centerY);
+            
+            prevBtn.style.color = isLeftAreaLight ? '#000000' : '#ffffff';
+            nextBtn.style.color = isRightAreaLight ? '#000000' : '#ffffff';
+        }
+        const images = [
+            {% for slider in sliders %}
+                "{{ slider.slider_image.url }}",
+            {% endfor %}
+        ];
+
+        let currentIndex = 0;
+        const container = document.querySelector('.carousel-container');
+        let startX = null;
+
+        function setupCarousel() {
+            container.innerHTML = '';
+            images.forEach((src, index) => {
+                const div = document.createElement('div');
+                div.className = `carousel-item ${
+                    index === currentIndex ? 'active' : 
+                    index === (currentIndex + 1) % images.length ? 'next' : 'prev'
+                }`;
+                
+                const img = document.createElement('img');
+                img.src = src;
+                img.alt = `Slide ${index + 1}`;
+                img.className = 'w-full h-full object-cover transition-opacity duration-500 rounded-lg';
+                
+                div.appendChild(img);
+                container.appendChild(div);
+            });
+
+            // Set up thumbnail click events
+            document.querySelectorAll(".thumbnail").forEach((thumbnail, index) => {
+                thumbnail.setAttribute('data-index', index);
+                thumbnail.addEventListener("click", function() {
+                    const clickedIndex = parseInt(this.getAttribute('data-index'));
+                    currentIndex = clickedIndex;
+                    updateCarousel();
+                    updateActiveStates();
+                    
+                    clearInterval(interval);
+                    interval = setInterval(nextImage, 5000);
+                });
+            });
+        }
+
+        function updateCarousel() {
+            document.querySelectorAll('.carousel-item').forEach((item, index) => {
+                if (index === currentIndex) {
+                    item.className = 'carousel-item active';
+                } else if (index === (currentIndex + 1) % images.length) {
+                    item.className = 'carousel-item next';
+                } else {
+                    item.className = 'carousel-item prev';
+                }
+            });
+            
+            setTimeout(updateArrowColors, 100); 
+        }
+
+        function nextImage() {
+            currentIndex = (currentIndex + 1) % images.length;
+            updateCarousel();
+            updateActiveStates();
+        }
+
+        function prevImage() {
+            currentIndex = (currentIndex - 1 + images.length) % images.length;
+            updateCarousel();
+            updateActiveStates();
+        }
+
+        setupCarousel();
+
+        let interval = setInterval(nextImage, 5000);
+
+        document.getElementById("next-btn").addEventListener("click", () => {
+            nextImage();
+            clearInterval(interval);
+            interval = setInterval(nextImage, 5000);
+        });
+
+        document.getElementById("prev-btn").addEventListener("click", () => {
+            prevImage();
+            clearInterval(interval);
+            interval = setInterval(nextImage, 5000);
+        });
+
+        function updateThumbnailPositions() {
+          const thumbnails = document.querySelectorAll('.thumbnail');
+          const isSmallOrMedium = window.innerWidth < 768;
+          
+          if (!isSmallOrMedium) {
+            thumbnails.forEach((thumbnail, index) => {
+              const totalHeight = 280;
+              const radius = 120;
+              const progress = index / (thumbnails.length - 1);
+              const angle = (progress - 0.5) * Math.PI;
+              
+              const x = Math.cos(angle) * radius * -1.2;
+              const y = Math.sin(angle) * totalHeight * 0.5 + totalHeight / 2;
+              
+              thumbnail.style.transform = `translate(${x - 10}px, ${y}px)`;
+              
+              if (thumbnail.classList.contains('active')) {
+                thumbnail.style.transform += ' scale(1.3)';
+              }
+            });
+          } else {
+            thumbnails.forEach(thumbnail => {
+              thumbnail.style.transform = thumbnail.classList.contains('active') ? 'scale(1.3)' : 'none';
+            });
+          }
+        }
+
+        window.addEventListener('resize', updateThumbnailPositions);
+
+        updateThumbnailPositions();
+
+        document.querySelectorAll(".thumbnail").forEach((thumbnail) => {
+          thumbnail.addEventListener("click", function() {
+            const index = parseInt(this.getAttribute('data-index'));
+            currentIndex = index;
+            updateCarousel();
+            
+            document.querySelectorAll('.thumbnail').forEach(t => t.classList.remove('active'));
+            this.classList.add('active');
+            
+            updateThumbnailPositions();
+            
+            clearInterval(interval);
+            interval = setInterval(nextImage, 5000);
+          });
+        });
+
+        function updateActiveStates() {
+            document.querySelectorAll('.thumbnail').forEach((thumbnail, index) => {
+                if (index === currentIndex) {
+                    thumbnail.classList.add('active');
+                } else {
+                    thumbnail.classList.remove('active');
+                }
+            });
+            updateThumbnailPositions();
+        }
+
+        const menuBtn = document.getElementById("mobile-menu-btn");
+        const sidebar = document.getElementById("mobile-sidebar");
+        const closeBtn = document.getElementById("close-sidebar");
+        const overlay = document.getElementById("overlay");
+
+        menuBtn.addEventListener("click", function () {
+            sidebar.classList.remove("-translate-x-full");
+            overlay.classList.remove("hidden");
+        });
+
+        closeBtn.addEventListener("click", function () {
+            sidebar.classList.add("-translate-x-full");
+            overlay.classList.add("hidden");
+        });
+
+        overlay.addEventListener("click", function () {
+            sidebar.classList.add("-translate-x-full");
+            overlay.classList.add("hidden");
+        });
+        
+        document.querySelectorAll('.carousel-item img').forEach(img => {
+            img.addEventListener('load', updateArrowColors);
+        });
+
+        document.getElementById("prev-btn").style.transition = "color 0.3s ease";
+        document.getElementById("next-btn").style.transition = "color 0.3s ease";
+
+        function handleTouchStart(e) {
+          const touch = e.touches[0];
+          startX = touch.clientX;
+        }
+
+        function handleTouchMove(e) {
+          if (!startX) return;
+          
+          const touch = e.touches[0];
+          const diff = startX - touch.clientX;
+          
+          if (Math.abs(diff) > 50) {
+            if (diff > 0) {
+              nextImage();
+            } else {
+              prevImage();
+            }
+            startX = null;
+          }
+        }
+
+        document.querySelector('.carousel-container').addEventListener('touchstart', handleTouchStart);
+        document.querySelector('.carousel-container').addEventListener('touchmove', handleTouchMove);
+
+        const resizeObserver = new ResizeObserver(entries => {
+          updateThumbnailPositions();
+          updateCarousel();
+        });
+
+        resizeObserver.observe(document.querySelector('.carousel-container'));
+
+        function debounce(func, wait) {
+          let timeout;
+          return function executedFunction(...args) {
+            const later = () => {
+              clearTimeout(timeout);
+              func(...args);
+            };
+            clearTimeout(timeout);
+            timeout = setTimeout(later, wait);
+          };
+        }
+
+        window.addEventListener('resize', debounce(() => {
+          updateThumbnailPositions();
+        }, 250));
+    });
+</script>
+
+{% endblock content %}

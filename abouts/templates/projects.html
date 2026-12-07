@@ -1,0 +1,412 @@
+{% extends "base.html" %} 
+
+{% load static %} 
+
+  {% block headaddons %}
+
+  <style>
+
+    
+    .project-card {
+      transition: all 0.3s ease;
+      overflow: hidden;
+    }
+
+    .project-card:hover {
+        transform: translateY(-5px);
+        border-color: #EF4444;
+    }
+
+    .project-card .project-image {
+        transition: transform 0.5s ease;
+    }
+
+    .project-card:hover .project-image {
+        transform: scale(1.05);
+    }
+
+    .view-button {
+        transition: all 0.2s ease;
+    }
+
+    .view-button.active {
+        background-color: #EF4444;
+        color: white;
+        border-color: #EF4444;
+    }
+
+    .filter-button {
+        transition: all 0.2s ease;
+    }
+
+    .filter-button.active {
+        background-color: #EF4444;
+        color: white;
+        border-color: #EF4444;
+    }
+
+    .list-view .project-card {
+        display: flex;
+        flex-direction: row;
+        height: auto;
+    }
+
+    .list-view .project-image-container {
+        width: 30%;
+        min-width: 30%;
+    }
+
+    .list-view .project-content {
+        width: 70%;
+        }
+
+        .grid-view .project-card {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .grid-view .project-image-container {
+            width: 100%;
+            height: 200px;
+        }
+
+        .grid-view .project-content {
+            width: 100%;
+        }
+
+        @media (max-width: 768px) {
+            .list-view .project-card {
+                flex-direction: column;
+            }
+
+            .list-view .project-image-container {
+                width: 100%;
+                height: 200px;
+            }
+
+            .list-view .project-content {
+                width: 100%;
+            }
+
+            .writing-mode-vertical {
+                display: none;
+            }
+        }
+
+
+        /* Pagination styles */
+        .pagination-button {
+          transition: all 0.2s ease;
+      }
+
+      .pagination-button.active {
+          background-color: #EF4444;
+          color: white;
+          border-color: #EF4444;
+      }
+
+      /* Project details overlay */
+      .project-overlay {
+          opacity: 0;
+          background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 100%);
+          transition: opacity 0.3s ease;
+      }
+
+      .project-card:hover .project-overlay {
+          opacity: 1;
+      }
+
+
+  </style>
+    
+  {% endblock headaddons %}
+
+{% block content %}
+
+
+<!-- Hero Section -->
+<section class="pt-32 pb-16 md:pt-40 md:pb-20 bg-gradient-to-b  relative overflow-hidden">
+  <div class="absolute inset-0 bg-effect opacity-30"></div>
+  <div class="container mx-auto px-4 relative z-10">
+      <div class="max-w-4xl mx-auto text-center">
+          <h1 class="text-5xl md:text-7xl font-bold mb-6">
+              Our <span class="text-red-500">Projects</span>
+          </h1>
+          <p class="text-xl text-gray-500 mb-8 max-w-3xl mx-auto">
+              Explore our portfolio of innovative solutions that have helped businesses transform and succeed in the digital landscape.
+          </p>
+      </div>
+  </div>
+</section>
+
+<!-- Projects Section -->
+<section class="py-16 px-2 md:px-5 mx-auto md:mx-5 ">
+  <div class="container px-2 md:px-5 mx-auto md:mx-5">
+      <!-- Filter and View Controls -->
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
+          <!-- Category Filter -->
+          <div class="flex flex-wrap gap-2">
+              <button class="filter-button active px-4 py-2 rounded-full border border-gray-700 text-sm font-medium" data-filter="all">
+                  All Projects
+              </button>
+              <button class="filter-button px-4 py-2 rounded-full border border-gray-700 text-sm font-medium" data-filter="web">
+                  Web Development
+              </button>
+              <button class="filter-button px-4 py-2 rounded-full border border-gray-700 text-sm font-medium" data-filter="mobile">
+                  Mobile Apps
+              </button>
+              <!--button class="filter-button px-4 py-2 rounded-full border border-gray-700 text-sm font-medium" data-filter="ai">
+                  AI Solutions
+              </!--button>
+              <button-- class="filter-button px-4 py-2 rounded-full border border-gray-700 text-sm font-medium" data-filter="cloud">
+                  Cloud Services
+              </button-->
+          </div>
+
+          <!-- View Toggle -->
+          <div class="flex gap-2">
+              <button id="grid-view-btn" class="view-button  p-2 rounded-md border border-gray-700" title="Grid View">
+                  <i class="fas fa-th-large"></i>
+              </button>
+              <button id="list-view-btn" class="view-button active p-2 rounded-md border border-gray-700" title="List View">
+                  <i class="fas fa-list"></i>
+              </button>
+          </div>
+      </div>
+
+      <!-- Search and Sort -->
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
+          <!-- Search -->
+          <div class="relative w-full md:w-64">
+              <input type="text" id="search-projects" placeholder="Search projects..." class="w-full bg-gray-800 border border-gray-700 rounded-md py-2 px-4 text-white focus:outline-none focus:ring-2 focus:ring-red-500">
+              <i class="fas fa-search absolute right-3 top-3 text-gray-500"></i>
+          </div>
+
+          <!-- Sort -->
+          <div class="flex items-center gap-2">
+              <span class="text-gray-500">Sort by:</span>
+              <select id="sort-projects" class="bg-gray-800 border border-gray-700 rounded-md py-2 px-4 text-white focus:outline-none focus:ring-2 focus:ring-red-500">
+                  <option value="newest">Newest First</option>
+                  <option value="oldest">Oldest First</option>
+                  <option value="name-asc">Name (A-Z)</option>
+                  <option value="name-desc">Name (Z-A)</option>
+              </select>
+          </div>
+      </div>
+
+      <!-- Projects Grid/List Container -->
+      <div id="projects-container" class="list-view grid grid-cols-1 gap-8">
+
+
+        {% for project in projects %}
+
+          <!-- Project 1 -->
+          <div class="project-card bg-gray-900/5 backdrop-blur-sm border border-gray-800 rounded-lg overflow-hidden" data-category="web">
+              <div class="project-image-container relative overflow-hidden">
+                  {% if project.images.all %}
+                      <img src="{{ project.images.all.0.image.url }}" alt="{{ project.project_name }}" class="project-image w-full h-full object-cover">
+                  {% else %}
+                      <img src="/media/images/4.png" alt="Default Image" class="project-image w-full h-full object-cover">
+                  {% endif %}
+                  <div class="project-overlay absolute inset-0 flex items-end">
+                      <div class="p-4">
+                          <span class="bg-red-600 text-white text-xs px-2 py-1 rounded-full">Status: {{ project.status | safe }}</span>
+                      </div>
+                  </div>
+              </div>
+              <div class="project-content p-4">
+                  <div class="flex justify-between items-start mb-1">
+                      <h3 class="text-l font-bold">{{ project.project_name }}</h3>
+                      <span class="text-s text-gray-400">{{ project.project_start|date:"Y" }}</span>
+                  </div>
+                  <p class="text-gray-600 mb-1">{{ project.description|truncatewords:20 }}
+                    <a href="/view_projects/{{project.id}}" class="text-red-500 hover:text-red-400">
+                        see more
+                    </a>
+                  </p>
+                  <!-- Technologies -->
+                  {% if project.tech_stack %}
+                    <div class="flex flex-wrap gap-2 mb-1">
+                        {% for tech in project.tech_stack %}
+                            <span class="px-2 py-1 bg-gray-800 rounded-md text-xs text-white">{{ tech }}</span>
+                        {% endfor %}
+                    </div>
+                  {% endif %}
+
+                  <!-- Team Members -->
+                  <div class="mb-1 text-sm text-gray-400">
+                    <strong>Team:</strong>
+                    <div class="flex space-x-1 mt-1">
+                        {% for developer in project.projectdeveloper_set.all %}
+                          {% if developer.team.photo %}
+                            <img src="/media/{{ developer.team.photo }}" alt="{{ developer.team.name }}" class="w-5 h-5 rounded-full border-2 border-gray-700 object-cover" title="{{ developer.team.name }} ({{ developer.role }})">
+                          {% else %}
+                            <img src="/media/images/4.png" alt="{{ developer.team.name }}" class="w-5 h-5 rounded-full border-2 border-gray-700 object-cover" title="{{ developer.team.name }} ({{ developer.role }})">
+                          {% endif %}
+                        {% endfor %}
+
+                        <img src="/media/images/4.png" alt="All DiD Members" class="w-5 h-5 rounded-full border-2 border-gray-700 object-cover" title="All DiD Members - Implementation & maintenance">
+
+                    </div>
+                  </div>
+
+                  <div class="flex justify-between items-center">
+                      <span class="text-sm text-gray-700">{{ project.project_type }}</span>
+                      <a href="/view_projects/{{project.id}}" class="text-red-500 hover:text-red-400 flex items-center">
+                          View Details <i class="fas fa-arrow-right ml-2"></i>
+                      </a>
+                  </div>
+              </div>
+          </div>
+
+        {% endfor %}
+
+      </div>
+
+      <!-- Pagination -->
+      {% comment %} <div class="flex justify-center mt-12">
+          <div class="flex space-x-2">
+              <button class="pagination-button w-10 h-10 flex items-center justify-center rounded-md border border-gray-700">
+                  <i class="fas fa-chevron-left"></i>
+              </button>
+              <button class="pagination-button active w-10 h-10 flex items-center justify-center rounded-md border border-gray-700">1</button>
+              <button class="pagination-button w-10 h-10 flex items-center justify-center rounded-md border border-gray-700">2</button>
+              <button class="pagination-button w-10 h-10 flex items-center justify-center rounded-md border border-gray-700">3</button>
+              <button class="pagination-button w-10 h-10 flex items-center justify-center rounded-md border border-gray-700">
+                  <i class="fas fa-chevron-right"></i>
+              </button>
+          </div>
+      </div> {% endcomment %}
+
+  </div>
+</section>
+
+
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+      
+      // View toggle functionality
+      const gridViewBtn = document.getElementById('grid-view-btn');
+      const listViewBtn = document.getElementById('list-view-btn');
+      const projectsContainer = document.getElementById('projects-container');
+      
+      gridViewBtn.addEventListener('click', function() {
+          projectsContainer.classList.remove('list-view');
+          projectsContainer.classList.add('grid-view');
+          projectsContainer.classList.add('md:grid-cols-2');
+          projectsContainer.classList.add('lg:grid-cols-4');
+          gridViewBtn.classList.add('active');
+          listViewBtn.classList.remove('active');
+      });
+      
+      listViewBtn.addEventListener('click', function() {
+          projectsContainer.classList.remove('grid-view');
+          projectsContainer.classList.remove('md:grid-cols-2');
+          projectsContainer.classList.remove('lg:grid-cols-4');
+          projectsContainer.classList.add('list-view');
+          listViewBtn.classList.add('active');
+          gridViewBtn.classList.remove('active');
+      });
+      
+      // Filter functionality
+      const filterButtons = document.querySelectorAll('.filter-button');
+      const projectCards = document.querySelectorAll('.project-card');
+      
+      filterButtons.forEach(button => {
+          button.addEventListener('click', function() {
+              const filter = this.getAttribute('data-filter');
+              
+              // Update active state
+              filterButtons.forEach(btn => btn.classList.remove('active'));
+              this.classList.add('active');
+              
+              // Filter projects
+              projectCards.forEach(card => {
+                  if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                      card.style.display = '';
+                  } else {
+                      card.style.display = 'none';
+                  }
+              });
+          });
+      });
+      
+      // Search functionality
+      const searchInput = document.getElementById('search-projects');
+      
+      searchInput.addEventListener('input', function() {
+          const searchTerm = this.value.toLowerCase();
+          
+          projectCards.forEach(card => {
+              const title = card.querySelector('h3').textContent.toLowerCase();
+              const description = card.querySelector('p').textContent.toLowerCase();
+              const client = card.querySelector('.text-sm.text-gray-400').textContent.toLowerCase();
+              
+              if (title.includes(searchTerm) || description.includes(searchTerm) || client.includes(searchTerm)) {
+                  card.style.display = '';
+              } else {
+                  card.style.display = 'none';
+              }
+          });
+      });
+      
+      // Sort functionality
+      const sortSelect = document.getElementById('sort-projects');
+      
+      sortSelect.addEventListener('change', function() {
+          const sortValue = this.value;
+          const projectsArray = Array.from(projectCards);
+          
+          projectsArray.sort((a, b) => {
+              const titleA = a.querySelector('h3').textContent;
+              const titleB = b.querySelector('h3').textContent;
+              const yearA = parseInt(a.querySelector('.text-xs.text-gray-400').textContent);
+              const yearB = parseInt(b.querySelector('.text-xs.text-gray-400').textContent);
+              
+              switch(sortValue) {
+                  case 'newest':
+                      return yearB - yearA;
+                  case 'oldest':
+                      return yearA - yearB;
+                  case 'name-asc':
+                      return titleA.localeCompare(titleB);
+                  case 'name-desc':
+                      return titleB.localeCompare(titleA);
+                  default:
+                      return 0;
+              }
+          });
+          
+          // Remove all projects
+          projectsContainer.innerHTML = '';
+          
+          // Add sorted projects
+          projectsArray.forEach(card => {
+              projectsContainer.appendChild(card);
+          });
+      });
+      
+      // Pagination functionality (simplified for demo)
+      const paginationButtons = document.querySelectorAll('.pagination-button');
+      
+      paginationButtons.forEach(button => {
+          button.addEventListener('click', function() {
+              paginationButtons.forEach(btn => btn.classList.remove('active'));
+              this.classList.add('active');
+              
+              // In a real implementation, this would load different projects
+              // For this demo, we'll just scroll to top
+              window.scrollTo({
+                  top: document.querySelector('#projects-container').offsetTop - 100,
+                  behavior: 'smooth'
+              });
+          });
+      });
+
+
+  });
+</script>
+
+{% endblock content %}

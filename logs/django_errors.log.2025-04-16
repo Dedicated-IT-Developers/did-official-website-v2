@@ -1,0 +1,90 @@
+ERROR 2025-04-16 14:34:41,946 log Internal Server Error: /admin/abouts/project/4/change/
+Traceback (most recent call last):
+  File "/home/malmonre/virtualenv/did/3.11/lib/python3.11/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/malmonre/virtualenv/did/3.11/lib/python3.11/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/malmonre/virtualenv/did/3.11/lib/python3.11/site-packages/django/contrib/admin/options.py", line 718, in wrapper
+    return self.admin_site.admin_view(view)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/malmonre/virtualenv/did/3.11/lib/python3.11/site-packages/django/utils/decorators.py", line 188, in _view_wrapper
+    result = _process_exception(request, e)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/malmonre/virtualenv/did/3.11/lib/python3.11/site-packages/django/utils/decorators.py", line 186, in _view_wrapper
+    response = view_func(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/malmonre/virtualenv/did/3.11/lib/python3.11/site-packages/django/views/decorators/cache.py", line 80, in _view_wrapper
+    response = view_func(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/malmonre/virtualenv/did/3.11/lib/python3.11/site-packages/django/contrib/admin/sites.py", line 241, in inner
+    return view(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/malmonre/virtualenv/did/3.11/lib/python3.11/site-packages/django/contrib/admin/options.py", line 1962, in change_view
+    return self.changeform_view(request, object_id, form_url, extra_context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/malmonre/virtualenv/did/3.11/lib/python3.11/site-packages/django/utils/decorators.py", line 48, in _wrapper
+    return bound_method(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/malmonre/virtualenv/did/3.11/lib/python3.11/site-packages/django/utils/decorators.py", line 188, in _view_wrapper
+    result = _process_exception(request, e)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/malmonre/virtualenv/did/3.11/lib/python3.11/site-packages/django/utils/decorators.py", line 186, in _view_wrapper
+    response = view_func(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/malmonre/virtualenv/did/3.11/lib/python3.11/site-packages/django/contrib/admin/options.py", line 1818, in changeform_view
+    return self._changeform_view(request, object_id, form_url, extra_context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/malmonre/virtualenv/did/3.11/lib/python3.11/site-packages/django/contrib/admin/options.py", line 1890, in _changeform_view
+    form = ModelForm(instance=obj)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/malmonre/did/users/forms.py", line 49, in __init__
+    self.fields['tech_stack'].help_text = mark_safe(f'<div style="margin-top: 5px; font-size: 12px; color: #555;"><strong>Current:</strong> {tech_stack_values}</div>')
+    ~~~~~~~~~~~^^^^^^^^^^^^^^
+KeyError: 'tech_stack'
+ERROR 2025-04-16 15:12:39,957 log Internal Server Error: /admin/abouts/project/1/change/
+Traceback (most recent call last):
+  File "/home/malmonre/virtualenv/did/3.11/lib/python3.11/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/malmonre/virtualenv/did/3.11/lib/python3.11/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/malmonre/virtualenv/did/3.11/lib/python3.11/site-packages/django/contrib/admin/options.py", line 718, in wrapper
+    return self.admin_site.admin_view(view)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/malmonre/virtualenv/did/3.11/lib/python3.11/site-packages/django/utils/decorators.py", line 188, in _view_wrapper
+    result = _process_exception(request, e)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/malmonre/virtualenv/did/3.11/lib/python3.11/site-packages/django/utils/decorators.py", line 186, in _view_wrapper
+    response = view_func(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/malmonre/virtualenv/did/3.11/lib/python3.11/site-packages/django/views/decorators/cache.py", line 80, in _view_wrapper
+    response = view_func(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/malmonre/virtualenv/did/3.11/lib/python3.11/site-packages/django/contrib/admin/sites.py", line 241, in inner
+    return view(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/malmonre/virtualenv/did/3.11/lib/python3.11/site-packages/django/contrib/admin/options.py", line 1962, in change_view
+    return self.changeform_view(request, object_id, form_url, extra_context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/malmonre/virtualenv/did/3.11/lib/python3.11/site-packages/django/utils/decorators.py", line 48, in _wrapper
+    return bound_method(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/malmonre/virtualenv/did/3.11/lib/python3.11/site-packages/django/utils/decorators.py", line 188, in _view_wrapper
+    result = _process_exception(request, e)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/malmonre/virtualenv/did/3.11/lib/python3.11/site-packages/django/utils/decorators.py", line 186, in _view_wrapper
+    response = view_func(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/malmonre/virtualenv/did/3.11/lib/python3.11/site-packages/django/contrib/admin/options.py", line 1818, in changeform_view
+    return self._changeform_view(request, object_id, form_url, extra_context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/malmonre/virtualenv/did/3.11/lib/python3.11/site-packages/django/contrib/admin/options.py", line 1890, in _changeform_view
+    form = ModelForm(instance=obj)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/malmonre/did/users/forms.py", line 49, in __init__
+    self.fields['tech_stack'].help_text = mark_safe(f'<div style="margin-top: 5px; font-size: 12px; color: #555;"><strong>Current:</strong> {tech_stack_values}</div>')
+    ~~~~~~~~~~~^^^^^^^^^^^^^^
+KeyError: 'tech_stack'
