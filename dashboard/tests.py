@@ -30,9 +30,17 @@ class DashboardAccessTests(TestCase):
         return self.client.post(url, data=data, secure=True, **kwargs)
 
     def test_dashboard_requires_login(self):
-        response = self.get(reverse("dashboard:index"))
-        self.assertEqual(response.status_code, 302)
-        self.assertIn("/user/login/", response["Location"])
+        for url in (
+            reverse("dashboard:index"),
+            reverse("dashboard:projects"),
+            reverse("dashboard:team"),
+            reverse("dashboard:users"),
+            reverse("dashboard:sliders"),
+        ):
+            with self.subTest(url=url):
+                response = self.get(url)
+                self.assertEqual(response.status_code, 302)
+                self.assertIn("/user/login/", response["Location"])
 
     @override_settings(SECURE_SSL_REDIRECT=True)
     def test_http_redirects_and_https_reaches_dashboard(self):
@@ -45,8 +53,15 @@ class DashboardAccessTests(TestCase):
 
     def test_authenticated_non_staff_is_forbidden(self):
         self.client.force_login(self.member)
-        response = self.get(reverse("dashboard:index"))
-        self.assertEqual(response.status_code, 403)
+        for url in (
+            reverse("dashboard:index"),
+            reverse("dashboard:projects"),
+            reverse("dashboard:team"),
+            reverse("dashboard:users"),
+            reverse("dashboard:sliders"),
+        ):
+            with self.subTest(url=url):
+                self.assertEqual(self.get(url).status_code, 403)
 
     def test_staff_sees_real_summary_and_lists(self):
         Project.objects.create(project_name="Website refresh", project_type="Web", description="Project")
