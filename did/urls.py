@@ -24,6 +24,7 @@ from abouts.views import Home, about, Projects, ViewProjects, TeamListView, Join
 from django.contrib.auth import views as auth_views
 
 urlpatterns = [
+    path('dashboard/', include('dashboard.urls')),
     path('did-admin/', admin.site.urls),
     
     path('', Home.as_view(), name="index"),
@@ -35,7 +36,7 @@ urlpatterns = [
     path('portfolio/<str:codename>/', protfolio),
     path('join/', JoinView.as_view()),
     
-    # path('user/', include('users.urls')),
+    path('user/', include('users.urls')),
     
     path('password_reset/', auth_views.PasswordResetView.as_view(), name='admin_password_reset'),
     path('password_reset/done/', auth_views.PasswordResetDoneView.as_view(), name='password_reset_done'),

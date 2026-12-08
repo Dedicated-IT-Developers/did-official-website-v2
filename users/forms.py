@@ -215,9 +215,9 @@ class SignUpForm(UserCreationForm):
             )
         )
     password1 = forms.CharField(
-        help_text='Your password can’t be too similar to your other personal information. Must contain at least 8 characters. Can’t be a commonly used password. Can’t be entirely numeric.',
+        help_text='Use at least 12 characters. Avoid common passwords and entirely numeric passwords.',
         label='Password',
-        min_length=8,
+        min_length=12,
         max_length=30,
         widget=forms.PasswordInput(
                 attrs={ 'class': 'form-control', 'placeholder':"Password"}
@@ -226,7 +226,7 @@ class SignUpForm(UserCreationForm):
     password2 = forms.CharField(
         help_text='Enter the same password as before, for verification.',
         label='Confirm Password',
-        min_length=8,
+        min_length=12,
         max_length=30,
         widget=forms.PasswordInput(
                 attrs={ 'class': 'form-control', 'placeholder':"Confirm password"}

@@ -1,0 +1,10 @@
+{% extends "dashboard/base.html" %}
+{% block title %}{{ heading }}{% endblock %}
+{% block content %}
+<div class="heading"><div><p class="eyebrow">CONTENT MANAGEMENT</p><h1>{{ heading }}</h1><p>{{ description }}</p></div></div>
+{% if searchable %}<form class="search" method="get"><label for="q">Search {{ heading|lower }}</label><input id="q" name="q" value="{{ query }}" type="search"><button>Search</button>{% if query %}<a href="{{ request.path }}">Clear</a>{% endif %}</form>{% endif %}
+<section class="panel table-wrap"><table><thead><tr>{% for column in columns %}<th>{{ column }}</th>{% endfor %}</tr></thead><tbody>
+{% for item in page.object_list %}<tr>{% if kind == "projects" %}<td>{{ item.project_name }}</td><td>{{ item.project_type }}</td><td><span class="pill">{{ item.get_status_display }}</span></td><td>{{ item.created|date:"M j, Y" }}</td>{% elif kind == "team" %}<td>{{ item.name }}</td><td>{{ item.position }}</td><td>{{ item.get_role_display }}</td><td>{{ item.user.username }}</td>{% elif kind == "users" %}<td>{{ item.username }}</td><td>{{ item.email }}</td><td>{% if item.is_staff %}Staff{% else %}Member{% endif %}</td><td>{% if item.is_email_verified %}Verified{% else %}Pending{% endif %}</td>{% else %}<td>{{ item.id }}</td><td>{{ item.status|title }}</td><td>{{ item.created|date:"M j, Y" }}</td><td><form method="post" action="{% url 'dashboard:toggle_slider' item.pk %}">{% csrf_token %}<button class="small-button" type="submit">{% if item.status == "active" %}Deactivate{% else %}Activate{% endif %}</button></form></td>{% endif %}</tr>{% empty %}<tr><td colspan="4" class="empty">No matching {{ heading|lower }}.</td></tr>{% endfor %}
+</tbody></table></section>
+{% if page.paginator.num_pages > 1 %}<nav class="pagination" aria-label="Pagination">{% if page.has_previous %}<a href="?q={{ query|urlencode }}&page={{ page.previous_page_number }}">Previous</a>{% endif %}<span>Page {{ page.number }} of {{ page.paginator.num_pages }}</span>{% if page.has_next %}<a href="?q={{ query|urlencode }}&page={{ page.next_page_number }}">Next</a>{% endif %}</nav>{% endif %}
+{% endblock %}
