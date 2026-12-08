@@ -74,6 +74,7 @@ Runtime: Python 3.12.14, Django 6.1.4, DID-DJCore 1.0.0, Django Jazzmin 3.0.1, d
 - `manage.py findstatic` confirmed selected admin and dashboard CSS, and Jazzmin modal scripts.
 - `manage.py check --deploy` ran with placeholder production settings and returned two warnings: `SECURE_HSTS_INCLUDE_SUBDOMAINS` and `SECURE_HSTS_PRELOAD` are false. They remain disabled until all hostnames are confirmed HTTPS-only and HSTS preload is intentionally approved.
 - `python -m pip check`: passed, no broken requirements.
+- A dependency vulnerability scan was not run because `pip-audit` is not installed in the isolated environment. `pip check` verifies dependency consistency, not known vulnerabilities.
 - WSGI and ASGI import check: passed.
 - Django test client returned HTTP 200 for `/`, `/about/`, `/projects/`, `/team/`, `/join/`, `/user/login/`, `/did-admin/login/`, and three static CSS URLs.
 - Desktop browser smoke: signed in using a synthetic account on a fresh `/tmp` database; dashboard overview and home-slide list rendered with local CSS. The POST slide toggle changed the synthetic record. Django admin dashboard and project changelist rendered with Jazzmin styles. Public homepage and login returned HTML, but Tailwind CDN was unreachable from this restricted environment and the pages appeared unstyled. Mobile viewport was not tested. No production or private records were used.
