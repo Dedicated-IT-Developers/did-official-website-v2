@@ -83,6 +83,10 @@ INSTALLED_APPS = [
     'dashboard.apps.DashboardConfig',
 ]
 INSTALLED_APPS = list(dict.fromkeys(INSTALLED_APPS))
+# Jazzmin must precede Django admin so its templates and related-object modal
+# JavaScript override the stock admin implementations where intended.
+INSTALLED_APPS.remove('jazzmin')
+INSTALLED_APPS.insert(INSTALLED_APPS.index('django.contrib.admin'), 'jazzmin')
 
 JAZZMIN_SETTINGS = {
     "site_title": "DiD Admin Panel",
