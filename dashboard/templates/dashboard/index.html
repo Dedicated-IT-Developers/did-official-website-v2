@@ -1,0 +1,19 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Overview{% endblock %}
+{% block content %}
+<div class="heading"><div><p class="eyebrow">CONTENT MANAGEMENT</p><h1>Welcome, {{ request.user.get_short_name|default:request.user.get_username }}</h1><p>Current website content at a glance.</p></div></div>
+<section class="stats" aria-label="Website summary">
+  <a class="stat" href="{% url 'dashboard:projects' %}"><span>Projects</span><strong>{{ project_count }}</strong></a>
+  <a class="stat" href="{% url 'dashboard:team' %}"><span>Team profiles</span><strong>{{ team_count }}</strong></a>
+  <a class="stat" href="{% url 'dashboard:users' %}"><span>User accounts</span><strong>{{ user_count }}</strong></a>
+  <a class="stat" href="{% url 'dashboard:sliders' %}"><span>Active home slides</span><strong>{{ active_slider_count }}</strong></a>
+</section>
+<section class="panels">
+  <div class="panel"><div class="panel-head"><h2>Recent projects</h2><a href="{% url 'dashboard:projects' %}">View all</a></div>
+    {% for project in recent_projects %}<div class="row"><span>{{ project.project_name }}</span><span class="pill">{{ project.get_status_display }}</span></div>{% empty %}<p class="empty">No projects have been added yet.</p>{% endfor %}
+  </div>
+  <div class="panel"><div class="panel-head"><h2>Team profiles</h2><a href="{% url 'dashboard:team' %}">View all</a></div>
+    {% for member in recent_team %}<div class="row"><span>{{ member.name }}</span><span>{{ member.position }}</span></div>{% empty %}<p class="empty">No team profiles have been added yet.</p>{% endfor %}
+  </div>
+</section>
+{% endblock %}

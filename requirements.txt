@@ -1,5 +1,7 @@
-Django==5.1.7
+Django==6.1.4
+did-djcore==1.0.0
 django-jazzmin==3.0.1
 django_select2==8.4.0
-python-dotenv==1.1.0
-pillow==11.2.0
+Pillow==11.2.1
+django-redis==7.0.0
+psycopg[binary]==3.2.9

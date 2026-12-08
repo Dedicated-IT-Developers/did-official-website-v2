@@ -10,44 +10,55 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/5.1/ref/settings/
 """
 
-from pathlib import Path
 import os
-
-# # Prevents unnecessary environment modifications in production.
-# if DEBUG==True:
-#     from dotenv import load_dotenv
-#     load_dotenv()
-    
-from dotenv import load_dotenv
-load_dotenv()
-
-
+from pathlib import Path
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
+os.environ.setdefault("DJANGO_BASE_DIR", str(BASE_DIR))
+if os.getenv("DJANGO_ENV") is None:
+    # Honor the project's pre-DID-DJCore test convention when its .env sets
+    # DEBUG=false, while keeping explicit DJANGO_ENV authoritative.
+    from dotenv import dotenv_values
+
+    legacy_env = dotenv_values(BASE_DIR / ".env").get("DEBUG")
+    os.environ["DJANGO_ENV"] = (
+        "prod" if legacy_env and legacy_env.lower() in {"false", "0", "no"}
+        else "dev"
+    )
+os.environ.setdefault("AUTH_USER_MODEL", "users.CustomUser")
+os.environ.setdefault("CORE_ENABLE_API", "false")
+os.environ.setdefault("CORE_ENABLE_REDIS", "false")
+os.environ.setdefault("CORE_PRIVATE_MEDIA_CHECKS", "false")
+os.environ.setdefault("PASSWORD_MIN_LENGTH", "12")
+
+# Force package path resolution to this existing Django project.
+os.environ["DJANGO_BASE_DIR"] = str(BASE_DIR)
+
+# DID-DJCore supplies reusable security and runtime defaults. Project-owned
+# Django apps, URLs, database configuration, and middleware are merged below.
+from did_djcore import *  # noqa: F403,E402
 
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/5.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = os.getenv('SECRET_KEY')
-if not SECRET_KEY:
-    raise ValueError("Missing SECRET_KEY in environment variables")
-
 # SECURITY WARNING: don't run with debug turned on in production!
 # ----------------------
 # Debug Settings
 # ----------------------
-debug_env = os.getenv('DEBUG', 'false')  # Default to 'false' if DEBUG is not set
-DEBUG = debug_env.lower() in ['true', '1', 'yes'] # Convert to boolean
+debug_env = os.getenv('DEBUG', 'true')
+DEBUG = debug_env.lower() in ['true', '1', 'yes']
 
-if not DEBUG and not SECRET_KEY:
-    raise Exception("Production requires SECRET_KEY")
+if not DEBUG and not os.getenv("SECRET_KEY"):
+    raise ValueError("Production requires SECRET_KEY")
 
 # -------------------
 # Allowed Hosts
 # -------------------
-ALLOWED_HOSTS = os.getenv('ALLOWED_HOSTS', 'localhost,127.0.0.1').split(',')
+ALLOWED_HOSTS = [host.strip() for host in os.getenv('ALLOWED_HOSTS', 'localhost,127.0.0.1').split(',') if host.strip()]
+if os.getenv("DJANGO_ENV", "dev").lower() in {"dev", "test", "development", "testing"}:
+    ALLOWED_HOSTS = list(dict.fromkeys([*ALLOWED_HOSTS, "testserver"]))
 
 # Prevents an attacker from using a fake domain to exploit Django.
 SECURE_HOST = os.getenv('SECURE_HOST')
@@ -58,6 +69,7 @@ if SECURE_HOST and SECURE_HOST not in ALLOWED_HOSTS and SECURE_HOST != 'did.conf
 # Application definition
 
 INSTALLED_APPS = [
+    *INSTALLED_APPS,
     'jazzmin',
     'django_select2',
     'django.contrib.admin',
@@ -68,7 +80,9 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'users.apps.UsersConfig',
     'abouts.apps.AboutsConfig',
+    'dashboard.apps.DashboardConfig',
 ]
+INSTALLED_APPS = list(dict.fromkeys(INSTALLED_APPS))
 
 JAZZMIN_SETTINGS = {
     "site_title": "DiD Admin Panel",
@@ -95,9 +109,10 @@ JAZZMIN_UI_TWEAKS = {
 # Custom User Model
 # -------------------
 AUTH_USER_MODEL = 'users.CustomUser'
+AUTHENTICATION_BACKENDS = ['django.contrib.auth.backends.ModelBackend']
 
 MIDDLEWARE = [
-    'django.middleware.security.SecurityMiddleware',
+    *MIDDLEWARE,
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -106,6 +121,7 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
     'users.middleware.LogIPMiddleware',
 ]
+MIDDLEWARE = list(dict.fromkeys(MIDDLEWARE))
 
 ROOT_URLCONF = 'did.urls'
 
@@ -120,29 +136,32 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                'django.template.context_processors.csp',
             ],
         },
     },
 ]
 
 WSGI_APPLICATION = 'did.wsgi.application'
+ASGI_APPLICATION = 'did.asgi.application'
 
 
 # Database
 # https://docs.djangoproject.com/en/5.1/ref/settings/#databases
 
-if os.getenv('DB_ENGINE') == 'django.db.backends.sqlite3':
+DB_ENGINE = os.getenv('DB_ENGINE', 'django.db.backends.sqlite3')
+if DB_ENGINE == 'django.db.backends.sqlite3':
     DATABASES = {
         'default': {
             'ENGINE': 'django.db.backends.sqlite3',
-            'NAME': BASE_DIR / 'db.sqlite3',
+            'NAME': os.getenv('DB_NAME', str(BASE_DIR / 'db.sqlite3')),
         }
     }
 elif os.getenv('DB_ENGINE') == 'django.db.backends.postgresql':
     DATABASES = {
         'default': {
-            'ENGINE': os.getenv('DB_ENGINE'),
-            'NAME': os.getenv('DB_NAME'),
+            'ENGINE': DB_ENGINE,
+            'NAME': os.getenv('DB_NAME', ''),
             'USER': os.getenv('DB_USER'),
             'PASSWORD': os.getenv('DB_PASSWORD'),
             'HOST': os.getenv('DB_HOST'),
@@ -152,8 +171,8 @@ elif os.getenv('DB_ENGINE') == 'django.db.backends.postgresql':
 else:
     DATABASES = {
         'default': {
-            'ENGINE': os.getenv('DB_ENGINE'),
-            'NAME': os.getenv('DB_NAME'),
+            'ENGINE': DB_ENGINE,
+            'NAME': os.getenv('DB_NAME', ''),
             'USER': os.getenv('DB_USER'),
             'PASSWORD': os.getenv('DB_PASSWORD'),
             'HOST': os.getenv('DB_HOST'),
@@ -177,6 +196,7 @@ AUTH_PASSWORD_VALIDATORS = [
     },
     {
         'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator',
+        'OPTIONS': {'min_length': 12},
     },
     {
         'NAME': 'django.contrib.auth.password_validation.CommonPasswordValidator',
@@ -202,9 +222,10 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/5.1/howto/static-files/
 
-STATIC_URL = 'static/'
+STATIC_URL = '/static/'
 STATICFILES_DIRS = [os.path.join(BASE_DIR, 'static'), ]
-STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
+STATIC_ROOT = os.getenv('STATIC_ROOT', os.path.join(BASE_DIR, 'staticfiles'))
+STORAGES = {**STORAGES, "staticfiles": {"BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"}}
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.1/ref/settings/#default-auto-field
@@ -214,14 +235,16 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 # ----------------------
 # AUTHENTICATION
 # ----------------------
-LOGIN_URL = '/user/login/'      # Redirect unauthenticated users to this URL
-LOGIN_REDIRECT_URL = '/'        # Redirect to the homepage after login
+LOGIN_URL = '/user/login/'
+LOGIN_REDIRECT_URL = '/user/profile/'
 LOGOUT_REDIRECT_URL = '/'
 
 # ----------------------
 # File upload config
 # ----------------------
-MEDIA_URL = os.getenv('UPLOAD_DIR', default='media')
+MEDIA_URL = os.getenv('UPLOAD_DIR', default='/media/')
+if not MEDIA_URL.endswith('/'):
+    MEDIA_URL += '/'
 MEDIA_ROOT = os.getenv('MEDIA_ROOT', os.path.join(BASE_DIR, 'media'))  # Default to os.path.join(BASE_DIR, 'media') if MEDIA_ROOT is not set
 
 FILE_UPLOAD_PERMISSIONS = 0o640  # Read/write for owner, read-only for group
@@ -237,13 +260,13 @@ if not DEBUG:
     EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
 else:
     EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
-EMAIL_HOST = os.getenv('EMAIL_HOST')
-EMAIL_PORT = int(os.getenv('EMAIL_PORT'))
-EMAIL_USE_TLS = os.getenv('EMAIL_USE_TLS')
-EMAIL_USE_SSL = os.getenv('EMAIL_USE_SSL')
-EMAIL_HOST_USER = os.getenv('EMAIL_USER')
-EMAIL_HOST_PASSWORD = os.getenv('EMAIL_PASS')
-DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
+EMAIL_PORT = int(os.getenv('EMAIL_PORT', '587'))
+EMAIL_HOST = os.getenv('EMAIL_HOST', '')
+EMAIL_USE_TLS = os.getenv('EMAIL_USE_TLS', 'true')
+EMAIL_USE_SSL = os.getenv('EMAIL_USE_SSL', 'false')
+EMAIL_USER = os.getenv('EMAIL_USER', '')
+EMAIL_PASS = os.getenv('EMAIL_PASS', '')
+DEFAULT_FROM_EMAIL = os.getenv('DEFAULT_FROM_EMAIL', EMAIL_USER or 'webmaster@localhost')
 
 # ----------------------
 # Session Configuration
@@ -266,14 +289,15 @@ CSRF_TRUSTED_ORIGINS = os.getenv('CSRF_TRUSTED_ORIGINS', 'https://did.confired.c
 # ----------------------
 # Security Features
 # ----------------------
-SECURE_SSL_REDIRECT = not DEBUG  # Redirect to HTTPS in Production, not in Development
+SECURE_SSL_REDIRECT = not DEBUG and os.getenv("DJANGO_ENV", "prod").lower() not in {"dev", "test", "development", "testing"}
 SECURE_BROWSER_XSS_FILTER = not DEBUG  # Enable XSS filter in Production, disable in Development
 # SECURE_CONTENT_TYPE_NOSNIFF = not DEBUG  # Prevent content type sniffing in Production
 X_FRAME_OPTIONS = 'DENY' if not DEBUG else 'SAMEORIGIN'  # DENY in Production, SAMEORIGIN in Development
 
 
-SECURE_HSTS_SECONDS = 31536000
-SECURE_HSTS_INCLUDE_SUBDOMAINS = True
+SECURE_HSTS_SECONDS = int(os.getenv("SECURE_HSTS_SECONDS", "0")) if DEBUG or os.getenv("DJANGO_ENV", "prod").lower() in {"dev", "test", "development", "testing"} else int(os.getenv("SECURE_HSTS_SECONDS", "31536000"))
+SECURE_HSTS_INCLUDE_SUBDOMAINS = os.getenv("CORE_HSTS_INCLUDE_SUBDOMAINS", "false").lower() in {"1", "true", "yes"}
+SECURE_HSTS_PRELOAD = os.getenv("CORE_HSTS_PRELOAD", "false").lower() in {"1", "true", "yes"}
 SECURE_CONTENT_TYPE_NOSNIFF = True
 
 # ----------------------
@@ -292,7 +316,7 @@ import logging
 import logging.handlers
 import stat
 
-LOGGING_DIR = os.path.join(BASE_DIR, 'logs')
+LOGGING_DIR = os.getenv("DJANGO_LOG_DIR", os.path.join(BASE_DIR, 'logs'))
 
 # Ensure logging directory exists with secure permissions
 if not os.path.exists(LOGGING_DIR):
@@ -369,3 +393,31 @@ LOGGING = {
 
 # Remove None values (to prevent issues if DEBUG=False)
 LOGGING['handlers'] = {k: v for k, v in LOGGING['handlers'].items() if v is not None}
+if os.getenv("DJANGO_DISABLE_FILE_LOGGING", "").lower() in {"1", "true", "yes"}:
+    LOGGING["handlers"] = {"console": {"class": "logging.StreamHandler"}}
+    for _logger in LOGGING.get("loggers", {}).values():
+        _logger["handlers"] = ["console"]
+if os.getenv("DJANGO_TEST_MODE", "").lower() in {"1", "true", "yes"}:
+    LOGGING = {"version": 1, "disable_existing_loggers": False}
+
+# Django 6.1 reads MAILERS. Convert this project's historical SMTP variables
+# and remove legacy aliases which Django 6.1 rejects alongside MAILERS.
+if not DEBUG and os.getenv("EMAIL_HOST"):
+    MAILERS["default"] = {
+        "BACKEND": "django.core.mail.backends.smtp.EmailBackend",
+        "OPTIONS": {
+            "host": EMAIL_HOST,
+            "port": EMAIL_PORT,
+            "use_tls": EMAIL_USE_TLS.lower() in {"true", "1", "yes"},
+            "use_ssl": EMAIL_USE_SSL.lower() in {"true", "1", "yes"},
+            "username": EMAIL_USER,
+            "password": EMAIL_PASS,
+            "timeout": 10,
+        },
+    }
+for _legacy_mail_setting in (
+    "EMAIL_BACKEND", "EMAIL_HOST", "EMAIL_PORT", "EMAIL_USE_TLS",
+    "EMAIL_USE_SSL", "EMAIL_USER", "EMAIL_PASS", "EMAIL_HOST_USER",
+    "EMAIL_HOST_PASSWORD",
+):
+    globals().pop(_legacy_mail_setting, None)

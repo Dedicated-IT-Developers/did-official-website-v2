@@ -1,0 +1,27 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Dashboard{% endblock %} | DiD</title>
+  <link rel="stylesheet" href="{% static 'dashboard/css/dashboard.css' %}">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="{% url 'dashboard:index' %}"><span class="mark">D</span> DiD <small>Management</small></a>
+    <div class="account">{{ request.user.get_username }} <a href="/did-admin/">Django admin</a></div>
+  </header>
+  <div class="layout">
+    <nav class="sidebar" aria-label="Dashboard navigation">
+      <a href="{% url 'dashboard:index' %}">Overview</a>
+      <a href="{% url 'dashboard:projects' %}">Projects</a>
+      <a href="{% url 'dashboard:team' %}">Team</a>
+      <a href="{% url 'dashboard:users' %}">Users</a>
+      <a href="{% url 'dashboard:sliders' %}">Home slides</a>
+      <a href="/did-admin/">Full Django admin</a>
+    </nav>
+    <main>{% if messages %}<div class="messages" role="status">{% for message in messages %}<p>{{ message }}</p>{% endfor %}</div>{% endif %}{% block content %}{% endblock %}</main>
+  </div>
+</body>
+</html>
