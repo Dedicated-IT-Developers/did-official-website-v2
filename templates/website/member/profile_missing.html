@@ -1,0 +1,3 @@
+{% extends "base.html" %}
+{% block title %}Profile connection needed · DiD{% endblock %}
+{% block content %}<section class="pt-32 pb-16 px-4"><div class="auth-card"><p class="text-red-500 font-bold">Member space</p><h1 class="text-3xl font-bold mb-4">Your member profile needs to be connected.</h1><p class="text-gray-400 mb-6">An administrator will connect your account to the correct DiD profile after confirming your identity. Your account has not been matched automatically.</p><form method="post" action="{% url 'core_auth:logout' %}">{% csrf_token %}<button class="button" type="submit">Sign out</button></form></div></section>{% endblock %}

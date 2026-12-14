@@ -1,0 +1,92 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 - Page Not Found | DiD</title>
+    <link rel="stylesheet" href="{% static 'vendor/fontawesome/css/all.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/tailwind-built.css' %}?v=2">
+    <link rel="stylesheet" href="{% static 'css/templates/templates_404.css' %}">
+</head>
+<body class="bg-white dark:bg-black text-gray-800 dark:text-white min-h-screen flex flex-col">
+    <div class="container mx-auto px-4 py-8 max-w-6xl flex-grow flex flex-col">
+        <!-- Theme Toggle Button -->
+        <div class="absolute top-4 right-4 md:top-8 md:right-8">
+            <button id="theme-toggle" class="p-2 rounded-full bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-white">
+                <i id="theme-icon" class="fa-solid fa-sun"></i>
+            </button>
+        </div>
+        
+        <!-- Header with Logo -->
+        <header class="flex items-center mb-8">
+            <a href="{% url 'website:home' %}" class="flex items-center">
+                <div class="w-12 h-12 rounded-full bg-accent flex items-center justify-center text-white mr-4">
+                    <span class="font-bold text-xl">DiD</span>
+                </div>
+                <span class="font-bold text-xl">Dedicated IT Developers</span>
+            </a>
+        </header>
+        
+        <!-- 404 Content -->
+        <div class="flex-grow flex flex-col md:flex-row items-center justify-center gap-8 md:gap-16 py-12">
+            <!-- Left Side - Error Code -->
+            <div class="text-center md:text-right">
+                <h1 class="text-8xl md:text-9xl font-bold text-accent mb-4 floating">404</h1>
+                <div class="flex items-center justify-center md:justify-end gap-2">
+                    <div class="w-3 h-3 rounded-full bg-accent blinking"></div>
+                    <p class="text-xl font-semibold">Page Not Found</p>
+                </div>
+            </div>
+            
+            <!-- Divider -->
+            <div class="hidden md:block h-40 w-px bg-gray-300 dark:bg-gray-700"></div>
+            
+            <!-- Right Side - Message -->
+            <div class="text-center md:text-left max-w-md">
+                <h2 class="text-2xl font-bold mb-4">Oops! Looks like this page is missing.</h2>
+                <p class="text-gray-600 dark:text-gray-400 mb-8">
+                    The page you're looking for might have been moved, deleted, or perhaps never existed. 
+                    Let's get you back on track.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                    <a href="/" class="bg-accent hover:bg-red-700 text-white font-bold py-3 px-6 rounded transition duration-300">
+                        <i class="fa-solid fa-home mr-2"></i> Back to Home
+                    </a>
+                    <button type="button" data-history-back class="bg-transparent border border-accent text-accent hover:bg-accent hover:text-white font-bold py-3 px-6 rounded transition duration-300">
+                        <i class="fa-solid fa-arrow-left mr-2"></i> Go Back
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Code Snippet -->
+        <div class="max-w-lg mx-auto mb-12 rounded-lg overflow-hidden">
+            <div class="bg-gray-200 dark:bg-gray-800 px-4 py-2 flex items-center">
+                <div class="flex gap-2 mr-4">
+                    <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                    <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                    <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                </div>
+                <span class="text-sm font-mono">terminal</span>
+            </div>
+            <div class="bg-gray-100 dark:bg-gray-900 p-4 font-mono text-sm">
+                <span class="text-green-600 dark:text-green-400">$</span> <span class="text-gray-800 dark:text-gray-300">find /</span> <span class="text-accent">requested-page</span><br>
+                <span class="text-red-600 dark:text-red-400">Error:</span> <span class="text-gray-800 dark:text-gray-300">404 - Page not found in directory</span><br>
+                <span class="text-green-600 dark:text-green-400">$</span> <span class="text-gray-800 dark:text-gray-300">suggest --alternatives</span><br>
+                <span class="text-blue-600 dark:text-blue-400">Suggestion:</span> <span class="text-gray-800 dark:text-gray-300">Try navigating to <a href="/" class="text-accent hover:underline">home page</a></span><br>
+                <span class="text-green-600 dark:text-green-400">$</span> <span class="text-gray-800 dark:text-gray-300 blinking">_</span>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer class="py-6 border-t border-gray-300 dark:border-gray-800">
+        <div class="container mx-auto px-4 text-center text-sm text-gray-600 dark:text-gray-400">
+            <p>&copy; 2024 Dedicated IT Developers. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script defer src="{% static 'js/templates/templates_404_2.js' %}"></script>
+</body>
+</html>

@@ -1,0 +1,264 @@
+{% extends "base.html" %} 
+
+{% load static %} 
+
+  {% block headaddons %}
+    <link rel="stylesheet" href="{% static 'css/templates/templates_home.css' %}">
+  {% endblock headaddons %}
+
+{% block content %}
+
+<div class="h-screen relative flex items-center justify-center bg-effect">
+    <div class="absolute inset-0"></div>
+
+    <div class="gradient-1"></div>
+    <div class="gradient-2"></div>
+
+    <div class="absolute inset-0 flex items-center justify-center">
+        <div class="text-[20rem] font-bold text-transparent flex gap-4 did-text-effect">
+            <span class="flip-text">D</span>iD
+        </div>
+    </div>
+
+    
+    <div class="relative w-full max-w-5xl mx-auto px-4">
+    <div class="relative animate-fade-in">
+        <div class="relative w-[800px] h-[450px] mx-auto carousel-container overflow-visible">
+            <!-- Carousel items will be dynamically inserted here -->
+        </div>
+    
+        <!-- Next at Previous -->
+        <button id="prev-btn" aria-label="Previous slide" class="absolute top-1/2 left-4 md:left-6 transform -translate-y-1/2 text-white p-4 md:p-5 text-2xl rounded-full shadow-lg hover:text-red-500 hover:scale-110 transition">
+            &#10094; 
+        </button>
+
+        <button id="next-btn" aria-label="Next slide" class="absolute top-1/2 right-4 md:right-6 transform -translate-y-1/2 text-white p-4 md:p-5 text-2xl rounded-full shadow-lg hover:text-red-500 hover:scale-110 transition">
+            &#10095; 
+        </button>
+
+    </div>
+    </div>
+
+    <div class="carousel-nav">
+        <div class="flex flex-col gap-8">
+
+            {% for slider in sliders %}
+                <div data-index="{{ forloop.counter0 }}" class="thumbnail{% if forloop.first %} active{% endif %}" role="button" tabindex="0" aria-current="{% if forloop.first %}true{% else %}false{% endif %}">
+                    <img src="{{ slider.image.url }}" alt="{{ slider.alt_text|default:slider.title }}" class="w-full h-full object-cover">
+                </div>
+            {% endfor %}
+            
+        </div>
+    </div>
+</div>
+
+
+<!-- Hero Section -->
+<section class="pt-32 pb-16 md:pt-40 md:pb-20 bg-background dark:bg-gradient-to-b dark:from-black dark:to-gray-900 relative overflow-hidden">
+    <div class="absolute inset-0 bg-effect opacity-30"></div>
+    <div class="container mx-auto px-4 relative z-10">
+        <div class="max-w-4xl mx-auto text-center">
+            <h1 class="text-5xl md:text-7xl font-bold mb-6">
+                Dedicated <span class="text-primary">IT</span> Developers
+            </h1>
+            <p class="text-xl text-text-secondary mb-8 max-w-3xl mx-auto">
+                We are a team of passionate developers dedicated to creating innovative and high-quality technology solutions for schools, organizations, and communities.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="{% url 'website:projects' %}" class="bg-primary hover:bg-primary-hover text-white font-bold py-3 px-8 rounded-lg transition-colors duration-300">
+                    Our Projects
+                </a>
+                <a href="{% url 'website:about' %}" class="bg-transparent hover:bg-text/10 text-text border border-text font-bold py-3 px-8 rounded-lg transition-colors duration-300">
+                    About Us
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- About Section -->
+<section class="py-16 bg-background dark:bg-black">
+    <div class="container mx-auto px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-3xl font-bold mb-6">About <span class="text-primary">DiD</span></h2>
+                    <p class="text-text-secondary mb-6">
+                        DiD (Dedicated IT Developers) is a passionate community of aspiring IT professionals committed to building innovative and impactful software solutions. Established in 2024 within the BSIT Department, DiD was formed to bridge the gap between academic learning and real-world development through collaborative, project-based experiences.
+                    </p>
+                    <p class="text-text-secondary mb-6">
+                        Driven by curiosity, creativity, and a shared vision for digital transformation, our team of student developers works alongside faculty mentors to design, develop, and maintain systems that streamline departmental operations, support student services, and enhance overall productivity.
+                    </p>
+                    <p class="text-text-secondary mb-6">
+                        To empower future IT professionals through hands-on development of meaningful software solutions that address real-world challenges, promote innovation within the academic environment, and prepare members for success in the tech industry.
+                    </p>
+                    <!--div class="grid grid-cols-2 gap-6 mb-6">
+                        <div>
+                            <div class="text-3xl font-bold text-primary mb-2">200+</div>
+                            <p class="text-text-secondary">Projects Completed</p>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-bold text-primary mb-2">50+</div>
+                            <p class="text-text-secondary">Team Members</p>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-bold text-primary mb-2">15+</div>
+                            <p class="text-text-secondary">Countries Served</p>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-bold text-primary mb-2">98%</div>
+                            <p class="text-text-secondary">Client Satisfaction</p>
+                        </div>
+                    </!--div-->
+                    <a href="{% url 'website:about' %}" class="inline-block bg-primary hover:bg-primary-hover text-white font-bold py-3 px-8 rounded-lg transition-colors duration-300">
+                        History
+                    </a>
+                </div>
+                <div class="relative">
+                    <div class="aspect-video bg-background-secondary dark:bg-gray-900/30 backdrop-blur-sm border border-border rounded-lg overflow-hidden">
+                        <div role="img" aria-label="DiD team photo is unavailable" class="w-full h-full flex flex-col items-center justify-center gap-3 text-text-secondary">
+                            <i class="fas fa-users text-4xl text-primary" aria-hidden="true"></i>
+                            <span class="text-sm">DiD team photo unavailable</span>
+                        </div>
+                    </div>
+                    <!--div class="absolute -bottom-6 -right-6 bg-primary text-white p-4 rounded-lg">
+                        <div class="text-2xl font-bold">5+ Years</div>
+                        <div class="text-sm">of Dedications</div>
+                    </!--div-->
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% comment %} <!-- Awards Section -->
+<section class="py-20 bg-background dark:bg-gradient-to-b dark:from-black dark:to-gray-900 relative overflow-hidden border-t">
+    <div class="container mx-auto px-4">
+        <div class="text-center mb-16">
+            <i class="fas fa-award text-red-500 text-4xl mb-4"></i>
+            <h2 class="text-4xl md:text-5xl font-bold mb-4">
+                <span class="text-red-500">Recognition</span> & Awards
+            </h2>
+            <p class="text-gray-400 max-w-2xl mx-auto">
+                Our commitment to excellence has been recognized by various organizations and institutions. We take pride in our achievements and strive to continue delivering high-quality solutions that make a difference.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+
+            <div class="award-item text-center p-6">
+                <div class="w-24 h-24 mx-auto mb-4 bg-white rounded-full flex items-center justify-center border-2 border-red-500 shadow-lg">
+                    <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-4BVGN9v6owBnpUyvv9LcvSppLU3dzH.png" alt="Award 1" class="w-16 h-16 object-contain">
+                </div>
+                <h3 class="font-bold mb-2">Best Development Team</h3>
+                <p class="text-sm text-gray-400">TechAwards 2024</p>
+            </div>
+            
+            <div class="award-item text-center p-6">
+                <div class="w-24 h-24 mx-auto mb-4 bg-white rounded-full flex items-center justify-center border-2 border-red-500 shadow-lg">
+                    <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-4BVGN9v6owBnpUyvv9LcvSppLU3dzH.png" alt="Award 2" class="w-16 h-16 object-contain">
+                </div>
+                <h3 class="font-bold mb-2">Innovation Excellence</h3>
+                <p class="text-sm text-gray-400">Digital Summit 2023</p>
+            </div>
+            <div class="award-item text-center p-6">
+                <div class="w-24 h-24 mx-auto mb-4 bg-white rounded-full flex items-center justify-center border-2 border-red-500 shadow-lg">
+                    <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-4BVGN9v6owBnpUyvv9LcvSppLU3dzH.png" alt="Award 3" class="w-16 h-16 object-contain">
+                </div>
+                <h3 class="font-bold mb-2">Client Satisfaction</h3>
+                <p class="text-sm text-gray-400">DevExcellence 2024</p>
+            </div>
+            <div class="award-item text-center p-6">
+                <div class="w-24 h-24 mx-auto mb-4 bg-white rounded-full flex items-center justify-center border-2 border-red-500 shadow-lg">
+                    <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-4BVGN9v6owBnpUyvv9LcvSppLU3dzH.png" alt="Award 4" class="w-16 h-16 object-contain">
+                </div>
+                <h3 class="font-bold mb-2">Top IT Employer</h3>
+                <p class="text-sm text-gray-400">TechTalent 2025</p>
+            </div>
+
+            <div class="award-item text-center p-6">
+                <div class="w-24 h-24 mx-auto mb-4 bg-white rounded-full flex items-center justify-center border-2 border-red-500 shadow-lg">
+                    <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-4BVGN9v6owBnpUyvv9LcvSppLU3dzH.png" alt="Award 1" class="w-16 h-16 object-contain">
+                </div>
+                <h3 class="font-bold mb-2">Best Development Team</h3>
+                <p class="text-sm text-gray-400">TechAwards 2024</p>
+            </div>
+            <div class="award-item text-center p-6">
+                <div class="w-24 h-24 mx-auto mb-4 bg-white rounded-full flex items-center justify-center border-2 border-red-500 shadow-lg">
+                    <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-4BVGN9v6owBnpUyvv9LcvSppLU3dzH.png" alt="Award 2" class="w-16 h-16 object-contain">
+                </div>
+                <h3 class="font-bold mb-2">Innovation Excellence</h3>
+                <p class="text-sm text-gray-400">Digital Summit 2023</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- News Section -->
+<section class="py-20 bg-gradient-to-b from-gray-900 to-black border-t">
+    <div class="container mx-auto px-4">
+        <div class="flex items-center justify-between mb-12">
+            <h2 class="text-3xl md:text-4xl font-bold text-white">
+                <i class="fas fa-newspaper text-white mr-2"></i>
+                Latest <span class="text-red-500">News</span>
+            </h2>
+            <a href="news.html" class="text-red-500 hover:text-red-400 flex items-center">
+                All news <i class="fas fa-arrow-right ml-2"></i>
+            </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- News 1 -->
+            <div class="news-card bg-gray-900/30 backdrop-blur-sm border border-gray-800 rounded-lg overflow-hidden">
+                <div class="h-48 overflow-hidden">
+                    <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-4BVGN9v6owBnpUyvv9LcvSppLU3dzH.png" alt="AI Development" class="w-full h-full object-cover">
+                </div>
+                <div class="p-6">
+                    <div class="text-sm text-red-500 mb-2">April 10, 2025</div>
+                    <h3 class="text-xl font-bold mb-3 text-white">DiD Launches New AI Development Division</h3>
+                    <p class="text-gray-400 mb-4">Expanding our capabilities to include specialized AI development services for enterprise clients.</p>
+                    <a href="news/1.html" class="text-red-500 hover:text-red-400 inline-flex items-center">
+                        Read more <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- News 2 -->
+            <div class="news-card bg-gray-900/30 backdrop-blur-sm border border-gray-800 rounded-lg overflow-hidden">
+                <div class="h-48 overflow-hidden">
+                    <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-4BVGN9v6owBnpUyvv9LcvSppLU3dzH.png" alt="Partnership" class="w-full h-full object-cover">
+                </div>
+                <div class="p-6">
+                    <div class="text-sm text-red-500 mb-2">March 28, 2025</div>
+                    <h3 class="text-xl font-bold mb-3">Partnership Announcement with CloudTech Solutions</h3>
+                    <p class="text-gray-400 mb-4">Strategic partnership to deliver integrated cloud and development services to global markets.</p>
+                    <a href="news/2.html" class="text-red-500 hover:text-red-400 inline-flex items-center">
+                        Read more <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- News 3 -->
+            <div class="news-card bg-gray-900/30 backdrop-blur-sm border border-gray-800 rounded-lg overflow-hidden">
+                <div class="h-48 overflow-hidden">
+                    <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-4BVGN9v6owBnpUyvv9LcvSppLU3dzH.png" alt="Award" class="w-full h-full object-cover">
+                </div>
+                <div class="p-6">
+                    <div class="text-sm text-red-500 mb-2">February 15, 2025</div>
+                    <h3 class="text-xl font-bold mb-3">DiD Recognized as Top Development Team of 2024</h3>
+                    <p class="text-gray-400 mb-4">Industry award acknowledges our commitment to excellence and innovation in IT development.</p>
+                    <a href="news/3.html" class="text-red-500 hover:text-red-400 inline-flex items-center">
+                        Read more <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section> {% endcomment %}
+
+
+<script defer src="{% static 'js/templates/templates_home_1.js' %}"></script>
+
+{% endblock content %}

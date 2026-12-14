@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Edit personal project · DiD{% endblock %}
+{% block content %}
+<section class="pt-32 pb-16 px-4">
+  <div class="auth-card">
+    <p class="text-red-500 font-bold">Member space</p>
+    <h1 class="text-3xl font-bold mb-6">Edit {{ project.name }}</h1>
+    {% if form.non_field_errors %}<div class="form-errors">{{ form.non_field_errors }}</div>{% endif %}
+    <form method="post">{% csrf_token %}{{ form.as_p }}<button class="button" type="submit">Save project</button></form>
+  </div>
+</section>
+{% endblock %}

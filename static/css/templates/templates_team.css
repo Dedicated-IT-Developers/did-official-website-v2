@@ -1,0 +1,121 @@
+.team-card {
+          transition: all 0.3s ease;
+          overflow: hidden;
+      }
+
+      .team-card:hover {
+          transform: translateY(-5px);
+          border-color: #EF4444;
+      }
+
+      .team-card .member-image {
+          transition: transform 0.5s ease;
+      }
+
+      .team-card:hover .member-image {
+          transform: scale(1.05);
+      }
+
+      .team-card .social-links {
+          transition: all 0.3s ease;
+          opacity: 0;
+          transform: translateY(10px);
+      }
+
+      .team-card:hover .social-links {
+          opacity: 1;
+          transform: translateY(0);
+      }
+
+      .team-tab {
+          transition: all 0.3s ease;
+          position: relative;
+      }
+
+      .team-tab::after {
+          content: '';
+          position: absolute;
+          bottom: 0;
+          left: 0;
+          width: 0;
+          height: 2px;
+          background-color: #EF4444;
+          transition: width 0.3s ease;
+      }
+
+      .team-tab:hover::after {
+          width: 100%;
+      }
+
+      .team-tab.active::after {
+          width: 100%;
+      }
+
+      .team-tab.active {
+          color: white;
+          font-weight: bold;
+      }
+
+      .team-section {
+          display: none;
+      }
+
+      .team-section.active {
+          display: block;
+          animation: fadeIn 0.5s ease-out forwards;
+      }
+
+      .filter-button {
+          transition: all 0.2s ease;
+      }
+
+      .filter-button.active {
+          background-color: #EF4444;
+          color: white;
+          border-color: #EF4444;
+      }
+
+      @media (max-width: 768px) {
+          .writing-mode-vertical {
+              display: none;
+          }
+      }
+
+      html {
+          scroll-behavior: smooth;
+      }
+
+      @keyframes slide {
+          from { transform: translateX(0); }
+          to { transform: translateX(-100%); }
+      }
+      .animate-slide {
+          display: flex;
+          animation: slide 10s linear infinite;
+      }
+      @media (min-width: 768px) {
+          .animate-slide {
+              animation: none; /* Disable animation on md+ devices */
+          }
+      }
+
+      /* Member details overlay */
+      .member-overlay {
+          opacity: 0;
+          background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 100%);
+          transition: opacity 0.3s ease;
+      }
+
+      .team-card:hover .member-overlay {
+          opacity: 1;
+      }
+
+      /* Skill badge styles */
+      .skill-badge {
+          transition: all 0.2s ease;
+      }
+
+      .skill-badge:hover {
+          transform: translateY(-2px);
+          background-color: #EF4444;
+      }

@@ -1,0 +1,73 @@
+{% load static %} 
+
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DiD - Dedicated IT Developers</title>
+    <link rel="icon" type="image/png" href="{% get_media_prefix %}favicon.png">
+    
+    <link rel="stylesheet" href="{% static 'vendor/fontawesome/css/all.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/tailwind-built.css' %}">
+    <link rel="stylesheet" href="{% static 'css/customcss.css' %}">
+    <link rel="stylesheet" href="{% static 'css/templates/templates_base.css' %}">
+
+    {% block headaddons %}
+
+    {% endblock headaddons %}
+
+</head>
+
+<body class="bg-background text-text min-h-screen overflow-x-hidden">
+
+    {% block navbar %}
+
+        {% include "partials/navbar.html" %}
+
+    {% endblock navbar %}
+
+
+    <div id="overlay" class="fixed inset-0 bg-black/50 z-40 hidden" aria-hidden="true"></div>
+
+    {% block navbarmobile %}
+
+        {% include "partials/navbar-mobile.html" %}
+
+    {% endblock navbarmobile %}
+
+    <!-- Side Year -->
+    <div class="fixed left-8 top-1/2 -translate-y-1/2 z-40">
+        <div class="flex flex-col gap-20 animate-fade-in">
+            <div class="writing-mode-vertical text-red-600 text-2xl font-bold tracking-widest">
+                &copy; 2024
+            </div>
+            <div class="writing-mode-vertical text-gray-600 uppercase tracking-widest space-y-8">
+                <span>Dedicated</span>
+                <span>IT</span>
+                <span>Developers</span>
+            </div>
+        </div>
+    </div>
+
+    {% block content %}
+
+
+    {% endblock content %}
+
+    {% include "partials/footer.html" %}
+
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" type="button" aria-label="Back to top" class="fixed bottom-8 right-8 bg-primary hover:bg-primary-hover text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg transition-all duration-300 opacity-0 invisible">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script defer src="{% static 'js/templates/templates_base_2.js' %}"></script>
+
+    {% block jsaddons %}
+    {% endblock jsaddons %}
+
+</body>
+</html>
+

@@ -1,0 +1,296 @@
+{% extends "base.html" %} 
+
+{% load static %} 
+
+  {% block headaddons %}
+    <link rel="stylesheet" href="{% static 'css/templates/templates_how_to_join.css' %}">
+  {% endblock headaddons %}
+
+  {% block content %} 
+
+
+    <div class="fixed left-8 top-1/2 -translate-y-1/2 lg:z-40">
+      <div class="flex flex-col gap-20 animate-fade-in">
+        <div class="writing-mode-vertical text-red-600 text-2xl font-bold tracking-widest" >
+          &copy; 2024
+        </div>
+        <div class="writing-mode-vertical text-gray-600 uppercase tracking-widest space-y-8" >
+          <span>Dedicated</span>
+          <span>IT</span>
+          <span>Developers</span>
+        </div>
+      </div>
+    </div>
+
+    <main class="pt-24 pb-20 px-4 md:px-8 min-h-screen bg-black relative overflow-hidden" >
+    <div class="absolute inset-0 flex items-start mt-[28em] md:mt-[20em] justify-center">
+        <div class="text-[10rem] md:text-[20rem] font-bold text-transparent flex gap-4 did-text-effect">
+            <span class="flip-text">D</span>iD
+        </div>
+    </div>
+  
+    <div class="absolute inset-0 bg-gradient-to-t from-gray-800/40 via-red-500/30 to-white/10 opacity-60"></div>
+
+
+      <section class="w-full mx-auto flex items-center justify-center min-h-screen px-4" >
+        <div class="flex justify-center items-center w-full">
+          <div class="w-full sm:w-10/12 md:w-8/12 lg:w-6/12 xl:w-5/6 p-4 sm:p-8 md:p-10" >
+            <div class="flex justify-center items-center">
+              <div id="typing-container" class="text-center text-white text-lg lg:text-4xl xl:text-4xl xl:w-full" ></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div id="scroll-indicator" class="fixed bottom-8 left-1/2 transform -translate-x-1/2 z-50 flex flex-col items-center gap-1 text-white">
+        <i class="fas fa-chevron-down text-lg animate-bounce"></i>
+        <i class="fas fa-chevron-down text-lg animate-bounce delay-200"></i>
+        <i class="fas fa-chevron-down text-lg animate-bounce delay-400"></i>
+      </div>
+
+      <section class="qualification-section w-full py-16 px-4 md:px-8">
+        <div class="p-8 md:p-12 max-w-6xl mx-auto">
+          <div class="text-center mb-12">
+            <h1 class="section-title text-xl md:text-2xl font-bold">
+              Qualifications
+            </h1>
+          </div>
+      
+          <ul class="space-y-4 text-gray-800">
+            <li class="flex items-center gap-4 p-4 bg-white rounded-lg shadow-md transition-transform hover:scale-102">
+              <div class="w-12 h-12 flex items-center justify-center bg-red-500 rounded-full text-white shrink-0">
+                <i class="fas fa-code text-xl"></i>
+              </div>
+              <span class="font-medium">Skilled and passionate about programming.</span>
+            </li>
+          
+            <li class="flex items-center gap-4 p-4 bg-white rounded-lg shadow-md transition-transform hover:scale-102">
+              <div class="w-12 h-12 flex items-center justify-center bg-red-500 rounded-full text-white shrink-0">
+                <i class="fas fa-check-circle text-xl"></i>
+              </div>
+              <span class="font-medium">Responsible, with a strong sense of accountability.</span>
+            </li>
+          
+            <li class="flex items-center gap-4 p-4 bg-white rounded-lg shadow-md transition-transform hover:scale-102">
+              <div class="w-12 h-12 flex items-center justify-center bg-red-500 rounded-full text-white shrink-0">
+                <i class="fas fa-user-shield text-xl"></i>
+              </div>
+              <span class="font-medium">Possesses good moral character and integrity.</span>
+            </li>
+          
+            <li class="flex items-center gap-4 p-4 bg-white rounded-lg shadow-md transition-transform hover:scale-102">
+              <div class="w-12 h-12 flex items-center justify-center bg-red-500 rounded-full text-white shrink-0">
+                <i class="fas fa-brain text-xl"></i>
+              </div>
+              <span class="font-medium">Willing to learn and adapt to new technologies and challenges.</span>
+            </li>
+          
+            <li class="flex items-center gap-4 p-4 bg-white rounded-lg shadow-md transition-transform hover:scale-102">
+              <div class="w-12 h-12 flex items-center justify-center bg-red-500 rounded-full text-white shrink-0">
+                <i class="fas fa-users text-xl"></i>
+              </div>
+              <span class="font-medium">Able to work effectively in a team and collaborate with others.</span>
+            </li>
+          
+            <li class="flex items-center gap-4 p-4 bg-white rounded-lg shadow-md transition-transform hover:scale-102">
+              <div class="w-12 h-12 flex items-center justify-center bg-red-500 rounded-full text-white shrink-0">
+                <i class="fas fa-hand-holding-heart text-xl"></i>
+              </div>
+              <span class="font-medium">Dedicated to contributing time and effort to projects that benefit the university.</span>
+            </li>
+          
+            <li class="flex items-center gap-4 p-4 bg-white rounded-lg shadow-md transition-transform hover:scale-102">
+              <div class="w-12 h-12 flex items-center justify-center bg-red-500 rounded-full text-white shrink-0">
+                <i class="fas fa-share text-xl"></i>
+              </div>
+              <span class="font-medium">Open to sharing knowledge and mentoring peers.</span>
+            </li>
+          
+            <li class="flex items-center gap-4 p-4 bg-white rounded-lg shadow-md transition-transform hover:scale-102">
+              <div class="w-12 h-12 flex items-center justify-center bg-red-500 rounded-full text-white shrink-0">
+                <i class="fas fa-book-open text-xl"></i>
+              </div>
+              <span class="font-medium">Enthusiastic about continuous personal and professional development.</span>
+            </li>
+          
+            <li class="flex items-center gap-4 p-4 bg-white rounded-lg shadow-md transition-transform hover:scale-102">
+              <div class="w-12 h-12 flex items-center justify-center bg-red-500 rounded-full text-white shrink-0">
+                <i class="fas fa-balance-scale text-xl"></i>
+              </div>
+              <span class="font-medium">Committed to upholding the ethical standards of the organization and its members.</span>
+            </li>
+          </ul>
+          
+          
+      
+          <div class="absolute inset-0 border border-transparent rounded-2xl transition-all duration-300 hover:border-red-500/60"></div>
+      
+        </div>
+        <div class="dot-pattern dot-pattern-position-one"></div>
+        <div class="dot-pattern dot-pattern-position-two"></div>
+        <div class="dot-pattern dot-pattern-position-three"></div>
+      </section>
+
+      <section class="shirt-section w-full py-16 px-4 md:px-8">
+        <div class="p-8 md:p-12 max-w-6xl mx-auto">
+          <div class="text-center mb-12">
+            <h1 class="section-title text-xl md:text-2xl font-bold">
+              Get Your Organizational Shirt
+            </h1>
+          </div>
+      
+          <div class="grid md:grid-cols-2 gap-8">
+            <div class="bg-white rounded-lg shadow-md p-6 transition-transform hover:scale-102">
+              <div class="flex justify-center items-center space-x-4">
+                <img src="/media/images/shirt-front.png" alt="Shirt Front" class="h-48 md:h-64 object-contain transition-all duration-300 hover:scale-105 z-40" />
+                <img src="/media/images/shirt-back.png" alt="Shirt Back" class="h-48 md:h-64 object-contain transition-all duration-300 hover:scale-105 z-40" />
+              </div>
+              <p class="text-center mt-4 text-gray-600 font-medium">
+                High-quality fabric with custom design
+              </p>
+            </div>
+      
+            <div class="bg-white rounded-lg shadow-md p-6 transition-transform hover:scale-102">
+              <div class="space-y-4" aria-label="Shirt ordering unavailable">
+                <p class="text-center text-gray-600 font-semibold">Shirt ordering is currently unavailable.</p>
+                <div class="space-y-2">
+                  <label for="full-name" class="block text-gray-700 font-semibold">Full Name</label>
+                  <input type="text" id="full-name" name="full-name" required placeholder="Enter your full name" disabled class="w-full px-4 py-2 bg-gray-100 border border-gray-300 rounded-lg text-gray-800 focus:outline-none focus:ring-2 focus:ring-red-400 focus:border-transparent"/>
+                </div>
+      
+                <div class="space-y-2">
+                  <label for="shirt-size" class="block text-gray-700 font-semibold">Shirt Size</label>
+                  <select id="shirt-size" name="shirt-size" required disabled class="w-full px-4 py-2 bg-gray-100 border border-gray-300 rounded-lg text-gray-800 focus:outline-none focus:ring-2 focus:ring-red-400 focus:border-transparent" >
+                    <option value="" disabled selected>Select your shirt size</option>
+                    <option value="XS">XS</option>
+                    <option value="S">S</option>
+                    <option value="M">M</option>
+                    <option value="L">L</option>
+                    <option value="XL">XL</option>
+                    <option value="XXL">XXL</option>
+                  </select>
+                </div>
+      
+                <div class="text-center mt-6 text-black">
+                  <hr>
+                  Send your Name, Size, and become a member.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      
+        <div class="dot-pattern dot-pattern-position-one"></div>
+        <div class="dot-pattern dot-pattern-position-two"></div>
+        <div class="dot-pattern dot-pattern-position-three"></div>
+      </section>
+
+
+      <!-- Contact Form Section -->
+      <section id="contact-form" class="py-16 bg-gradient-to-b from-black to-gray-900">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-3xl font-bold mb-8 text-center">Get in <span class="text-red-500">Touch</span></h2>
+                <p class="text-gray-300 mb-8 text-center max-w-2xl mx-auto">
+                    The application form is currently unavailable. Use the organization contact details below for questions.
+                </p>
+                
+                <div class="bg-gray-900/30 backdrop-blur-sm border border-gray-800 rounded-lg p-8">
+                    <form aria-label="Application submission unavailable">
+                        <p class="mb-6 text-center text-gray-300">Applications cannot be submitted from this page right now.</p>
+                        <fieldset disabled>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label for="name" class="block text-gray-300 mb-2">Name</label>
+                                <input type="text" id="name" name="name" required class="form-input w-full bg-gray-800/50 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-red-500/50">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-gray-300 mb-2">Email</label>
+                                <input type="email" id="email" name="email" required class="form-input w-full bg-gray-800/50 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-red-500/50">
+                            </div>
+                        </div>
+                        <div class="mb-6">
+                            <label for="position" class="block text-gray-300 mb-2">Position of Interest</label>
+                            <select id="position" name="position" class="form-input w-full bg-gray-800/50 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-red-500/50">
+                                <option value="">Select a position</option>
+                                <option value="Senior Full Stack Developer">Senior Full Stack Developer</option>
+                                <option value="UX/UI Designer">UX/UI Designer</option>
+                                <option value="DevOps Engineer">DevOps Engineer</option>
+                                <option value="Project Manager">Project Manager</option>
+                                <option value="Other">Other/Open Application</option>
+                            </select>
+                        </div>
+                        <div class="mb-6">
+                            <label for="portfolio" class="block text-gray-300 mb-2">Portfolio/LinkedIn/GitHub URL (Optional)</label>
+                            <input type="url" id="portfolio" name="portfolio" class="form-input w-full bg-gray-800/50 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-red-500/50">
+                        </div>
+                        <div class="mb-6">
+                            <label for="message" class="block text-gray-300 mb-2">Message</label>
+                            <textarea id="message" name="message" rows="5" required class="form-input w-full bg-gray-800/50 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-red-500/50"></textarea>
+                        </div>
+                        <div class="mb-6">
+                            <label class="flex items-center">
+                                <input type="checkbox" class="form-checkbox rounded text-red-500 focus:ring-red-500 focus:ring-offset-0 bg-gray-800 border-gray-700">
+                                <span class="ml-2 text-gray-300">I agree to the processing of my personal data according to the privacy policy</span>
+                            </label>
+                        </div>
+                        <div class="text-center">
+                            <button type="submit" disabled class="button-3d bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-8 rounded-lg transition-colors duration-300">
+                                Submit Application
+                            </button>
+                        </div>
+                        </fieldset>
+                    </form>
+                </div>
+
+                {% for contact in contacts %}
+
+                <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-gray-900/30 backdrop-blur-sm border border-gray-800 rounded-lg p-6 text-center">
+                        <div class="w-12 h-12 bg-red-900/30 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-envelope text-red-500 text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Email</h3>
+                        <p class="text-gray-300">
+                            <a href="mailto:{{ contact.email }}" class="hover:text-red-500 transition-colors">{{ contact.email }}</a>
+                        </p>
+                    </div>
+                    <div class="bg-gray-900/30 backdrop-blur-sm border border-gray-800 rounded-lg p-6 text-center">
+                        <div class="w-12 h-12 bg-red-900/30 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-map-marker-alt text-red-500 text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Location</h3>
+                        <p class="text-gray-300">
+                          {{ contact.address }}
+                        </p>
+                    </div>
+                    <div class="bg-gray-900/30 backdrop-blur-sm border border-gray-800 rounded-lg p-6 text-center">
+                        <div class="w-12 h-12 bg-red-900/30 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-share-alt text-red-500 text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Social</h3>
+                        <div class="flex justify-center space-x-4">
+                            <span class="text-gray-400 text-sm">Social links unavailable</span>
+                            {% if contact.website %}<a href="{{ contact.website }}" rel="noopener noreferrer" class="text-gray-300 hover:text-red-500 transition-colors">
+                              <i class="fab fa-address-book text-xl"></i> Website
+                            </a>{% endif %}
+                            
+                        </div>
+                    </div>
+                </div>
+
+                {% endfor %}
+
+            </div>
+        </div>
+    </section>
+
+
+
+    </main>
+
+  <script defer src="{% static 'js/templates/templates_how_to_join_1.js' %}?v=2"></script>
+
+    
+    {% endblock content %}
+

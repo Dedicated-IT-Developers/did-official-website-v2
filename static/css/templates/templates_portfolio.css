@@ -1,0 +1,44 @@
+.progress {
+          position: relative;
+          height: 0.5rem;
+          width: 100%;
+          overflow: hidden;
+          border-radius: 9999px;
+          background-color: #374151;
+        }
+        .progress-bar {
+          height: 100%;
+          background-color: #ef4444;
+          transition: all 0.3s;
+        }
+        .tab-content {
+          display: none;
+        }
+        .tab-content.active {
+          display: block;
+        }
+        .tab-trigger.active {
+          color: #ef4444;
+          border-bottom: 2px solid #ef4444;
+        }
+
+        .writing-mode-vertical {
+          writing-mode: vertical-rl;
+          text-orientation: mixed;
+          transform: rotate(180deg);
+        }
+
+        /* Smooth transition for theme changes */
+        * {
+          transition: background-color 0.3s, color 0.3s;
+        }
+
+.text-justified { text-align: justify; }
+.progress-width-60 { width: 60%; }
+.progress-width-80 { width: 80%; }
+.progress-width-85 { width: 85%; }
+.progress-width-90 { width: 90%; }
+.progress-width-95 { width: 95%; }
+.progress-width-100 { width: 100%; }
+
+.flip-text { display: inline-block; transform: scaleX(-1); }

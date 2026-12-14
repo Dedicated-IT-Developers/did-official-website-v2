@@ -1,0 +1,23 @@
+/* Smooth transition for theme changes */
+        * {
+            transition: background-color 0.3s, color 0.3s;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+        
+        .blinking {
+            animation: blink 2s ease-in-out infinite;
+        }

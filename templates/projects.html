@@ -1,0 +1,178 @@
+{% extends "base.html" %} 
+
+{% load static %} 
+
+  {% block headaddons %}
+
+  <link rel="stylesheet" href="{% static 'css/templates/templates_projects.css' %}?v=2">
+    
+  {% endblock headaddons %}
+
+{% block content %}
+
+
+<!-- Hero Section -->
+<section class="pt-32 pb-16 md:pt-40 md:pb-20 bg-gradient-to-b relative overflow-hidden">
+  <div class="absolute inset-0 bg-effect opacity-30"></div>
+  <div class="container mx-auto px-4 relative z-10">
+      <div class="max-w-4xl mx-auto text-center">
+          <h1 class="text-5xl md:text-7xl font-bold mb-6">
+              Our <span class="text-red-500">Projects</span>
+          </h1>
+          <p class="text-xl text-gray-500 mb-8 max-w-3xl mx-auto">
+              Explore our portfolio of innovative solutions that have helped businesses transform and succeed in the digital landscape.
+          </p>
+      </div>
+  </div>
+</section>
+
+<!-- Projects Section -->
+<section class="py-16 px-2 md:px-5 mx-auto md:mx-5">
+  <div class="container px-2 md:px-5 mx-auto md:mx-5">
+      <!-- Filter and View Controls -->
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
+          <!-- Category Filter -->
+          <div class="flex flex-wrap gap-2">
+              <button data-filter="all" class="filter-button active px-4 py-2 rounded-full border border-gray-700 text-sm font-medium">
+                  All Projects
+              </button>
+              <button data-filter="web" class="filter-button px-4 py-2 rounded-full border border-gray-700 text-sm font-medium">
+                  Web Development
+              </button>
+              <button data-filter="mobile" class="filter-button px-4 py-2 rounded-full border border-gray-700 text-sm font-medium">
+                  Mobile Apps
+              </button>
+              <!--button data-filter="ai" class="filter-button px-4 py-2 rounded-full border border-gray-700 text-sm font-medium">
+                  AI Solutions
+              </!--button>
+              <button-- data-filter="cloud" class="filter-button px-4 py-2 rounded-full border border-gray-700 text-sm font-medium">
+                  Cloud Services
+              </button-->
+          </div>
+
+          <!-- View Toggle -->
+          <div class="flex gap-2">
+              <button id="grid-view-btn" title="Grid View" class="view-button p-2 rounded-md border border-gray-700">
+                  <i class="fas fa-th-large"></i>
+              </button>
+              <button id="list-view-btn" title="List View" class="view-button active p-2 rounded-md border border-gray-700">
+                  <i class="fas fa-list"></i>
+              </button>
+          </div>
+      </div>
+
+      <!-- Search and Sort -->
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
+          <!-- Search -->
+          <div class="relative w-full md:w-64">
+              <input type="text" id="search-projects" placeholder="Search projects..." class="w-full bg-gray-800 border border-gray-700 rounded-md py-2 px-4 text-white focus:outline-none focus:ring-2 focus:ring-red-500">
+              <i class="fas fa-search absolute right-3 top-3 text-gray-500"></i>
+          </div>
+
+          <!-- Sort -->
+          <div class="flex items-center gap-2">
+              <span class="text-gray-500">Sort by:</span>
+              <select id="sort-projects" class="bg-gray-800 border border-gray-700 rounded-md py-2 px-4 text-white focus:outline-none focus:ring-2 focus:ring-red-500">
+                  <option value="newest">Newest First</option>
+                  <option value="oldest">Oldest First</option>
+                  <option value="name-asc">Name (A-Z)</option>
+                  <option value="name-desc">Name (Z-A)</option>
+              </select>
+          </div>
+      </div>
+
+      <!-- Projects Grid/List Container -->
+      <div id="projects-container" class="list-view grid grid-cols-1 gap-8">
+
+
+        {% for project in projects %}
+
+          <!-- Project 1 -->
+          <div data-category="{{ project.project_type|lower }}" data-sort-name="{{ project.project_name|lower }}" data-sort-year="{% if project.project_start %}{{ project.project_start|date:'Y' }}{% else %}0{% endif %}" class="project-card bg-gray-900/5 backdrop-blur-sm border border-gray-800 rounded-lg overflow-hidden">
+              <div class="project-image-container relative overflow-hidden">
+                  {% if project.images.all %}
+                      <img src="{{ project.images.all.0.image.url }}" alt="{{ project.project_name }}" class="project-image w-full h-full object-cover">
+                  {% else %}
+                      <img src="/media/images/4.png" alt="Default Image" class="project-image w-full h-full object-cover">
+                  {% endif %}
+                  <div class="project-overlay absolute inset-0 flex items-end">
+                      <div class="p-4">
+                          <span class="bg-red-600 text-white text-xs px-2 py-1 rounded-full">Status: {{ project.status | safe }}</span>
+                      </div>
+                  </div>
+              </div>
+              <div class="project-content p-4">
+                  <div class="flex justify-between items-start mb-1">
+                      <h3 class="text-l font-bold">{{ project.project_name }}</h3>
+                      <span class="text-s text-gray-400">{{ project.project_start|date:"Y" }}</span>
+                  </div>
+                  <p class="text-gray-600 mb-1">{{ project.description|truncatewords:20 }}
+                    <a href="{% url 'website:project-detail' project.pk %}" class="text-red-500 hover:text-red-400">
+                        see more
+                    </a>
+                  </p>
+                  <!-- Technologies -->
+                  {% if project.tech_stack %}
+                    <div class="flex flex-wrap gap-2 mb-1">
+                        {% for tech in project.tech_stack %}
+                            <span class="px-2 py-1 bg-gray-800 rounded-md text-xs text-white">{{ tech }}</span>
+                        {% endfor %}
+                    </div>
+                  {% endif %}
+
+                  <!-- Team Members -->
+                  <div class="mb-1 text-sm text-gray-400">
+                    <strong>Team:</strong>
+                    <div class="flex space-x-1 mt-1">
+                        {% for developer in project.projectdeveloper_set.all %}
+                          {% if developer.team.photo %}
+                            <img src="/media/{{ developer.team.photo }}" alt="{{ developer.team.name }}" title="{{ developer.team.name }} ({{ developer.role }})" class="w-5 h-5 rounded-full border-2 border-gray-700 object-cover">
+                          {% else %}
+                            <img src="/media/images/4.png" alt="{{ developer.team.name }}" title="{{ developer.team.name }} ({{ developer.role }})" class="w-5 h-5 rounded-full border-2 border-gray-700 object-cover">
+                          {% endif %}
+                        {% endfor %}
+
+                        <img src="/media/images/4.png" alt="All DiD Members" title="All DiD Members - Implementation & maintenance" class="w-5 h-5 rounded-full border-2 border-gray-700 object-cover">
+
+                    </div>
+                  </div>
+
+                  <div class="flex justify-between items-center">
+                      <span class="text-sm text-gray-700">{{ project.project_type }}</span>
+                      <a href="{% url 'website:project-detail' project.pk %}" class="text-red-500 hover:text-red-400 flex items-center">
+                          View Details <i class="fas fa-arrow-right ml-2"></i>
+                      </a>
+                  </div>
+              </div>
+          </div>
+
+        {% endfor %}
+
+      </div>
+      <p id="projects-empty-state" class="hidden py-8 text-center text-gray-500" role="status" aria-live="polite">
+          No projects match the selected category or search.
+      </p>
+
+      <!-- Pagination -->
+      {% comment %} <div class="flex justify-center mt-12">
+          <div class="flex space-x-2">
+              <button class="pagination-button w-10 h-10 flex items-center justify-center rounded-md border border-gray-700">
+                  <i class="fas fa-chevron-left"></i>
+              </button>
+              <button class="pagination-button active w-10 h-10 flex items-center justify-center rounded-md border border-gray-700">1</button>
+              <button class="pagination-button w-10 h-10 flex items-center justify-center rounded-md border border-gray-700">2</button>
+              <button class="pagination-button w-10 h-10 flex items-center justify-center rounded-md border border-gray-700">3</button>
+              <button class="pagination-button w-10 h-10 flex items-center justify-center rounded-md border border-gray-700">
+                  <i class="fas fa-chevron-right"></i>
+              </button>
+          </div>
+      </div> {% endcomment %}
+
+  </div>
+</section>
+
+
+
+<script defer src="{% static 'js/templates/templates_projects_1.js' %}?v=2"></script>
+
+{% endblock content %}

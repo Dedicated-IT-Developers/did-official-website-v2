@@ -1,0 +1,114 @@
+.project-card {
+      transition: all 0.3s ease;
+      overflow: hidden;
+    }
+
+    .project-card:hover {
+        transform: translateY(-5px);
+        border-color: #EF4444;
+    }
+
+    .project-card .project-image {
+        transition: transform 0.5s ease;
+    }
+
+    .project-card:hover .project-image {
+        transform: scale(1.05);
+    }
+
+    .view-button {
+        transition: all 0.2s ease;
+    }
+
+    .view-button.active {
+        background-color: #EF4444;
+        color: white;
+        border-color: #EF4444;
+    }
+
+    .filter-button {
+        transition: all 0.2s ease;
+    }
+
+    .filter-button.active {
+        background-color: #EF4444;
+        color: white;
+        border-color: #EF4444;
+    }
+
+    .list-view .project-card {
+        display: flex;
+        flex-direction: row;
+        height: auto;
+    }
+
+    .list-view .project-image-container {
+        width: 30%;
+        min-width: 30%;
+    }
+
+    .list-view .project-content {
+        width: 70%;
+        }
+
+        .grid-view .project-card {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .grid-view .project-card.hidden,
+        .list-view .project-card.hidden {
+            display: none;
+        }
+
+        .grid-view .project-image-container {
+            width: 100%;
+            height: 200px;
+        }
+
+        .grid-view .project-content {
+            width: 100%;
+        }
+
+        @media (max-width: 768px) {
+            .list-view .project-card {
+                flex-direction: column;
+            }
+
+            .list-view .project-image-container {
+                width: 100%;
+                height: 200px;
+            }
+
+            .list-view .project-content {
+                width: 100%;
+            }
+
+            .writing-mode-vertical {
+                display: none;
+            }
+        }
+
+
+        /* Pagination styles */
+        .pagination-button {
+          transition: all 0.2s ease;
+      }
+
+      .pagination-button.active {
+          background-color: #EF4444;
+          color: white;
+          border-color: #EF4444;
+      }
+
+      /* Project details overlay */
+      .project-overlay {
+          opacity: 0;
+          background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 100%);
+          transition: opacity 0.3s ease;
+      }
+
+      .project-card:hover .project-overlay {
+          opacity: 1;
+      }

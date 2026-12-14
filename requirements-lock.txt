@@ -1,0 +1,16 @@
+argon2-cffi==25.1.0
+argon2-cffi-bindings==26.2.0
+asgiref==3.13.0
+cffi==2.1.1
+# Published release plus its supported production Redis extra.
+did-djcore[redis]==1.1.0
+Django==6.1.4
+django-redis==7.0.0
+mysqlclient==2.3.2
+pillow==12.3.0
+pycparser==3.12
+python-dotenv==1.2.4
+redis==7.1.0
+sqlparse==0.6.1
+tzdata==2026.6
+whitenoise==6.12.0

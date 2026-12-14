@@ -1,0 +1,6 @@
+Django==6.1.4
+# Include the package-supported Redis backend required by production settings.
+# Keep the release and resolved dependencies aligned with requirements-lock.txt.
+did-djcore[redis]==1.1.0
+Pillow==12.3.0
+mysqlclient==2.3.2

@@ -1,0 +1,3 @@
+Hello {{ user.first_name|default:"there" }},
+
+Activate your DiD account here: {{ activation_link }}

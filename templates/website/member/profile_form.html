@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Edit profile · DiD{% endblock %}
+{% block content %}
+<section class="pt-32 pb-16 px-4">
+  <div class="auth-card">
+    <p class="text-red-500 font-bold">Member space</p>
+    <h1 class="text-3xl font-bold mb-2">Welcome, {{ request.user.username }}</h1>
+    <h2 class="text-2xl font-semibold mb-6">Edit your profile</h2>
+    <p class="text-gray-400 mb-6">Only fields marked public are shown on your portfolio.</p>
+    {% if form.non_field_errors %}<div class="form-errors">{{ form.non_field_errors }}</div>{% endif %}
+    <form method="post" enctype="multipart/form-data">{% csrf_token %}{{ form.as_p }}<button class="button" type="submit">Save profile</button></form>
+  </div>
+</section>
+{% endblock %}
